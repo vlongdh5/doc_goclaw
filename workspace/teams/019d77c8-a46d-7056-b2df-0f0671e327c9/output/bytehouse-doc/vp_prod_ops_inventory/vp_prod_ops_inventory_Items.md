@@ -1,0 +1,183 @@
+# Tài Liệu Kỹ Thuật: vp_prod_ops_inventory.Items
+
+## 📋 Tổng Quan
+
+| Thuộc tính | Giá trị |
+|------------|---------|
+| **Database** | `vp_prod_ops_inventory` |
+| **Table** | `Items` |
+| **Mục đích** | Lưu trữ danh mục vật tư, thiết bị, hàng hóa trong hệ thống inventory |
+| **Phân loại** | Core |
+
+---
+
+## 📊 Cấu Trúc Bảng Chi Tiết
+
+**Tổng số trường:** 15  
+**Tổng số bản ghi:** 474
+
+### Nhóm 1: Trường Khóa và Định Danh
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 1 | `Id` | FixedString(16) | ❌ | **PK** - Định danh duy nhất cho mỗi item | ❌ |
+| 2 | `OrganizationId` | FixedString(16) | ❌ | FK - Tổ chức sở hữu item | ❌ |
+| 3 | `PropertyId` | FixedString(16) | ❌ | FK - Property liên kết | ❌ |
+| 4 | `SKU` | Nullable(String) | ✅ | Mã SKU của item | ❌ |
+
+### Nhóm 2: Thông Tin Nghiệp Vụ
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 5 | `Name` | String | ❌ | Tên item | ❌ |
+| 6 | `Description` | Nullable(String) | ✅ | Mô tả chi tiết item | ❌ |
+| 7 | `Activated` | Bool | ❌ | Trạng thái kích hoạt (1: Active, 0: Inactive) | ❌ |
+
+### Nhóm 3: Liên Kết Nghiệp Vụ
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 8 | `DepartmentId` | Nullable(FixedString(16)) | ✅ | FK - Department quản lý | ❌ |
+| 9 | `WarehouseId` | Nullable(FixedString(16)) | ✅ | FK - Kho chứa mặc định | ❌ |
+| 10 | `TaxId` | Nullable(FixedString(16)) | ✅ | FK - Mã thuế áp dụng | ❌ |
+
+### Nhóm 4: Audit Trail
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 11 | `CreatedDate` | DateTime64(6) | ❌ | Thời gian tạo | ❌ |
+| 12 | `CreatedBy` | FixedString(16) | ❌ | User tạo | ❌ |
+| 13 | `ModifiedDate` | Nullable(DateTime64(6)) | ✅ | Thời gian sửa cuối | ❌ |
+| 14 | `ModifiedBy` | Nullable(FixedString(16)) | ✅ | User sửa cuối | ❌ |
+| 15 | `LatestTimestamp` | Float64 | ❌ | Unix timestamp cho đồng bộ | ❌ |
+
+---
+
+## 📈 Phân Tích Nhanh
+
+### Số lượng bản ghi
+- **Tổng:** 474 bản ghi
+
+### Khoảng dữ liệu
+
+| Trường | Min | Max |
+|--------|-----|-----|
+| CreatedDate | 2020-07-10 | 2026-04-14 |
+
+**Nhận xét:**
+- Dữ liệu được tạo từ tháng 7/2020 đến hiện tại
+- Span thời gian ~5.5 năm, phản ánh lịch sử tích lũy item
+
+### Kiểm tra NULL các trường quan trọng
+
+| Trường | Số NULL | Tỷ lệ | Đánh giá |
+|--------|---------|-------|----------|
+| SKU | 0 | 0.00% | ✅ Tốt |
+| Name | 0 | 0.00% | ✅ Tốt |
+| DepartmentId | 7 | 1.48% | ✅ Tốt |
+| WarehouseId | 27 | 5.70% | ✅ Tốt |
+| TaxId | 474 | 100.00% | ⚠️ Tất cả NULL |
+| Description | 246 | 51.90% | ⚠️ Hơn 50% không có mô tả |
+
+**Nhận xét:**
+- TaxId 100% NULL - có thể không sử dụng tính năng thuế ở level item
+- Description >50% NULL - nhiều item không có mô tả chi tiết
+- Các trường khóa chính đều đầy đủ
+
+### Phân bố trạng thái
+
+| Status | Count | Tỷ lệ | Mô tả |
+|--------|-------|-------|-------|
+| 1 (Active) | 467 | 98.52% | Item đang sử dụng |
+| 0 (Inactive) | 7 | 1.48% | Item đã ngừng |
+
+**Nhận xét:**
+- 98.5% items đang active - tỷ lệ sử dụng cao
+- Chỉ 7 items inactive - có thể do obsolete hoặc discontinued
+
+### Top OrganizationId
+
+| Value | Count | Tỷ lệ | Mô tả |
+|-------|-------|-------|-------|
+| 0x01 | 359 | 75.74% | Organization chính |
+| 0xc55de783... | 64 | 13.50% | Organization phụ 1 |
+| 0x5d5d6583... | 45 | 9.49% | Organization phụ 2 |
+
+**Nhận xét:**
+- 75.7% items thuộc organization chính (0x01)
+- 3 organizations chiếm 100% dữ liệu
+
+### Numeric field stats (LatestTimestamp)
+
+| Metric | Giá trị |
+|--------|---------|
+| Min | 1594366787136 |
+| Max | 1744617600000 |
+
+**Nhận xét:**
+- Timestamp range từ 2020 đến 2025
+- Phù hợp với CreatedDate range
+
+---
+
+## 🛠️ Hướng Dẫn Query Mẫu
+
+### 1. Lấy danh sách items active theo property
+
+```sql
+SELECT Id, SKU, Name, WarehouseId
+FROM vp_prod_ops_inventory.Items
+WHERE PropertyId = {property_id}
+  AND Activated = 1;
+```
+
+### 2. Đếm số items theo tổ chức
+
+```sql
+SELECT OrganizationId, count() as item_count
+FROM vp_prod_ops_inventory.Items
+GROUP BY OrganizationId
+ORDER BY item_count DESC;
+```
+
+### 3. Tìm items không có warehouse liên kết
+
+```sql
+SELECT Id, SKU, Name
+FROM vp_prod_ops_inventory.Items
+WHERE WarehouseId IS NULL
+  AND Activated = 1;
+```
+
+### 4. Lấy items mới tạo trong 30 ngày qua
+
+```sql
+SELECT Id, SKU, Name, CreatedDate, CreatedBy
+FROM vp_prod_ops_inventory.Items
+WHERE CreatedDate >= now() - INTERVAL 30 DAY
+ORDER BY CreatedDate DESC;
+```
+
+### 5. Kiểm tra items đã lâu không cập nhật
+
+```sql
+SELECT Id, SKU, Name, ModifiedDate, CreatedDate
+FROM vp_prod_ops_inventory.Items
+WHERE ModifiedDate IS NULL
+  AND CreatedDate < now() - INTERVAL 365 DAY
+  AND Activated = 1;
+```
+
+---
+
+## 📝 Lịch Sử Cập Nhật Tài Liệu
+
+| Ngày | Người cập nhật | Nội dung |
+|------|---------------|----------|
+| 2026-04-14 14:30:00 | DA2 | Tạo tài liệu |
+
+---
+
+*Document generated by DA2 - Data Analysis Agent*  
+*Last updated: 2026-04-14*  
+*Data source: Bytehouse - vp_prod_ops_inventory.Items*

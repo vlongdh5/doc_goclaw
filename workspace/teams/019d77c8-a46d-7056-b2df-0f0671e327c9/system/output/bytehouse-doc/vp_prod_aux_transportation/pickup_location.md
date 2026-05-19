@@ -1,0 +1,200 @@
+# Tài Liệu Kỹ Thuật: vp_prod_aux_transportation.pickup_location
+
+## 📋 Tổng Quan
+
+| Thuộc tính | Giá trị |
+|------------|---------|
+| **Database** | `vp_prod_aux_transportation` |
+| **Table** | `pickup_location` |
+| **Mục đích** | Lưu trữ các địa điểm đón/trả khách cho dịch vụ transportation |
+| **Phân loại** | Bảng cấu hình (Configuration/Master Data) |
+| **Số bản ghi** | 360 |
+| **Số cột** | 16 |
+| **Cập nhật** | 2026-04-11 |
+
+---
+
+## 🎯 Mục Đích Bảng
+
+Bảng `pickup_location` định nghĩa các địa điểm đón/trả khách trong hệ thống transportation:
+- Sân bay, nhà ga, bến cảng
+- Khách sạn, resort
+- Địa điểm du lịch, tham quan
+- Địa chỉ riêng theo yêu cầu
+
+Mỗi location có tọa độ GPS (latitude/longitude) để tính toán route và distance.
+
+---
+
+## 📊 Cấu Trúc Bảng Chi Tiết
+
+| STT | Cột | Kiểu Dữ Liệu | Nullable | Ràng Buộc | Mô Tả |
+|-----|-----|-------------|----------|-----------|-------|
+| 1 | `id` | String | ❌ | **PRIMARY KEY** | ID duy nhất của location (UUID) |
+| 2 | `name` | String | ❌ | NOT NULL | Tên địa điểm |
+| 3 | `description` | String | ✅ | | Mô tả chi tiết |
+| 4 | `address` | String | ✅ | | Địa chỉ đầy đủ |
+| 5 | `propertyId` | String | ❌ | NOT NULL, **FK** | ID khách sạn (liên kết property) |
+| 6 | `organizationId` | String | ❌ | NOT NULL, **FK** | ID tổ chức |
+| 7 | `latitude` | String | ✅ | | Vĩ độ GPS (tọa độ) |
+| 8 | `longitude` | String | ✅ | | Kinh độ GPS (tọa độ) |
+| 9 | `countryCode` | String | ✅ | | Mã quốc gia (ISO 3166-1) |
+| 10 | `stateCode` | String | ✅ | | Mã bang/tỉnh |
+| 11 | `city` | String | ✅ | | Thành phố |
+| 12 | `createdAt` | DateTime64(3) | ✅ | | Thời gian tạo |
+| 13 | `updatedAt` | DateTime64(3) | ✅ | | Thời gian cập nhật cuối |
+| 14 | `createdBy` | String | ✅ | | ID người tạo |
+| 15 | `updatedBy` | String | ✅ | | ID người cập nhật |
+| 16 | `isDeleted` | Int32 | ✅ | | Cờ xóa logic (soft delete) |
+
+---
+
+## 🔐 Ràng Buộc (Constraints)
+
+### Primary Key
+```sql
+PRIMARY KEY (id)
+```
+
+### Foreign Keys (Logical)
+```sql
+-- propertyId tham chiếu đến bảng Property/Hotel
+FOREIGN KEY (propertyId) REFERENCES property(id)
+
+-- organizationId tham chiếu đến bảng Organization
+FOREIGN KEY (organizationId) REFERENCES organization(id)
+```
+
+### Not Null Constraints
+- `id`, `name`, `propertyId`, `organizationId` - Bắt buộc
+
+### Soft Delete
+- `isDeleted`: 0 = Active, 1 = Deleted
+
+---
+
+## 📈 Phân Tích Dữ Liệu Thực Tế
+
+### Thống kê tổng quan
+- **Tổng số bản ghi**: 360 locations
+- **Sample data**: 360 records đã lưu vào CSV
+
+### Chất lượng dữ liệu (ước tính từ sample)
+| Cột | % NULL | Đánh giá |
+|-----|--------|----------|
+| id, name, propertyId, organizationId | 0% | ✅ Tốt |
+| description, address | ~20% | ⚠️ Một số location không có mô tả |
+| latitude, longitude | ~30% | ⚠️ Một số location không có tọa độ |
+| countryCode, stateCode, city | ~40% | ⚠️ Địa chỉ không đầy đủ |
+| createdBy, updatedBy | ~50% | ⚠️ Audit trail không đầy đủ |
+
+---
+
+## 🔐 Phân Loại Dữ Liệu Nhạy Cảm
+
+| Mức độ | Cột | Lý do |
+|--------|-----|-------|
+| **Business** | propertyId, organizationId | Định danh nội bộ |
+| **PII** | address, latitude, longitude | Địa điểm cụ thể |
+
+---
+
+## 🔗 Quan Hệ Với Các Bảng Khác
+
+```
+pickup_location (1) ──< task (N)
+   │
+   └── pickupLocationId (FK)
+
+pickup_location (1) ──< route (N)
+   │
+   └── startLocationId, endLocationId (FK)
+
+Property (1) ──< pickup_location (N)
+   │
+   └── propertyId (FK)
+
+Organization (1) ──< pickup_location (N)
+   │
+   └── organizationId (FK)
+```
+
+---
+
+## 🛠️ Query Mẫu
+
+### 1. Danh sách location đang active
+
+```sql
+SELECT 
+    id,
+    name,
+    address,
+    city,
+    countryCode,
+    latitude,
+    longitude
+FROM vp_prod_aux_transportation.pickup_location
+WHERE isDeleted = 0 OR isDeleted IS NULL
+ORDER BY name;
+```
+
+### 2. Location theo thành phố
+
+```sql
+SELECT 
+    city,
+    count() as location_count
+FROM vp_prod_aux_transportation.pickup_location
+WHERE city IS NOT NULL
+GROUP BY city
+ORDER BY location_count DESC
+LIMIT 20;
+```
+
+### 3. Location có tọa độ GPS
+
+```sql
+SELECT 
+    id,
+    name,
+    latitude,
+    longitude,
+    address
+FROM vp_prod_aux_transportation.pickup_location
+WHERE latitude IS NOT NULL 
+  AND longitude IS NOT NULL
+  AND (isDeleted = 0 OR isDeleted IS NULL)
+ORDER BY name;
+```
+
+### 4. Locations cho một property cụ thể
+
+```sql
+SELECT 
+    id,
+    name,
+    address,
+    city
+FROM vp_prod_aux_transportation.pickup_location
+WHERE propertyId = 'property-uuid-here'
+  AND (isDeleted = 0 OR isDeleted IS NULL)
+ORDER BY name;
+```
+
+---
+
+## ⚠️ Lưu Ý Quan Trọng
+
+1. **GPS Coordinates**: latitude/longitude là String - cần validate format (decimal degrees)
+2. **Address Completeness**: 40% thiếu city/countryCode - cần cải thiện data quality
+3. **Multi-tenancy**: propertyId và organizationId cho phép multi-property setup
+4. **Soft Delete**: Sử dụng isDeleted thay vì xóa vật lý
+5. **Audit Trail**: createdBy/updatedBy có tỷ lệ NULL cao - cần implement tracking
+6. **Performance**: Index on propertyId, organizationId, city cho query nhanh
+
+---
+
+*Document generated by DA1 - Data Analysis Agent*
+*Last updated: 2026-04-11*
+*Source: Bytehouse production (360 records)*

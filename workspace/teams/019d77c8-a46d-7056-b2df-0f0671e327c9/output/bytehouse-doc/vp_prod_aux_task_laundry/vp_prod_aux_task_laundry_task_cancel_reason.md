@@ -1,0 +1,186 @@
+# Tài Liệu Kỹ Thuật: vp_prod_aux_task_laundry.task_cancel_reason
+
+## 📋 Tổng Quan
+
+| Thuộc tính | Giá trị |
+|------------|---------|
+| **Database** | `vp_prod_aux_task_laundry` |
+| **Table** | `task_cancel_reason` |
+| **Mục đích** | Lưu trữ danh sách lý do hủy task |
+| **Phân loại** | Config |
+
+---
+
+## 📊 Cấu Trúc Bảng Chi Tiết
+
+**Tổng số trường:** 14  
+**Tổng số bản ghi:** 281
+
+### Nhóm 1: Trường Khóa và Định Danh
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 1 | `id` | String | ❌ | **PK** - Định danh reason | ❌ |
+| 2 | `code` | String | ❌ | Mã reason | ❌ |
+| 3 | `name` | String | ❌ | Tên reason | ❌ |
+
+### Nhóm 2: Thông Tin Nghiệp Vụ
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 4 | `description` | Nullable(String) | ✅ | Mô tả chi tiết | ❌ |
+| 5 | `cancelReasonId` | Nullable(String) | ✅ | FK - Parent reason (deprecated) | ❌ |
+
+### Nhóm 3: Thông Tin Tổ Chức
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 6 | `hotelId` | Nullable(String) | ❌ | FK - Hotel ID | ❌ |
+| 7 | `classType` | Nullable(String) | ✅ | Loại phân hạng | ❌ |
+| 8 | `organizationId` | Nullable(String) | ❌ | FK - Organization ID | ❌ |
+
+### Nhóm 4: Trạng Thái
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 9 | `status` | Nullable(Int8) | ❌ | Status code (1: Active) | ❌ |
+
+### Nhóm 5: Audit Trail
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 10 | `createdAt` | Nullable(DateTime64(3)) | ❌ | Thời gian tạo | ❌ |
+| 11 | `updatedAt` | Nullable(DateTime64(3)) | ❌ | Thời gian cập nhật | ❌ |
+| 12 | `createdBy` | String | ❌ | User tạo | ❌ |
+| 13 | `updatedBy` | Nullable(String) | ✅ | User cập nhật | ❌ |
+| 14 | `isDeleted` | Nullable(Int8) | ❌ | Soft delete flag (0: Active) | ❌ |
+
+---
+
+## 📈 Phân Tích Nhanh
+
+### Số lượng bản ghi
+- **Tổng:** 281 bản ghi
+
+### Kiểm tra NULL các trường quan trọng
+
+| Trường | Số NULL | Tỷ lệ | Đánh giá |
+|--------|---------|-------|----------|
+| id | 0 | 0.00% | ✅ Tốt |
+| code | 0 | 0.00% | ✅ Tốt |
+| name | 0 | 0.00% | ✅ Tốt |
+| status | 0 | 0.00% | ✅ Tốt |
+| description | 18 | 6.41% | ✅ 94% có mô tả |
+| cancelReasonId | 281 | 100.00% | ⚠️ Tất cả NULL - deprecated |
+| classType | 260 | 92.53% | ⚠️ 93% NULL |
+
+**Nhận xét:**
+- Các trường chính 100% đầy đủ
+- cancelReasonId 100% NULL - field deprecated, không sử dụng
+- classType 93% NULL - không dùng phân hạng
+
+### Top cancel reasons (by name unique count)
+
+| Metric | Giá trị |
+|--------|---------|
+| Unique names | 36 |
+| Unique codes | 24 |
+| Total records | 281 |
+
+**Nhận xét:**
+- 36 tên reasons khác nhau
+- 24 codes khác nhau
+- Ratio: ~8 records/reason (do duplicate across hotels/orgs)
+
+### isDeleted distribution
+
+| Value | Count | Tỷ lệ |
+|-------|-------|-------|
+| 0 | 251 | 89.32% |
+| 1 | 30 | 10.68% |
+
+**Nhận xét:**
+- 89.3% reasons đang active
+- 10.7% đã soft delete
+
+### Top organizationId
+
+| OrganizationId | Count | Tỷ lệ |
+|----------------|-------|-------|
+| 00000001-0000-0000-0000-000000000000 | 151 | 53.74% |
+| 83e75dc5-517b-4851-b34d-bceb6bc0c21a | 64 | 22.78% |
+| 206e6567-5056-452e-b791-b0da17a28441 | 54 | 19.22% |
+
+**Nhận xét:**
+- 3 organizations chiếm 95.7% reasons
+- Organization chính (0x01) chiếm 54%
+
+---
+
+## 🛠️ Hướng Dẫn Query Mẫu
+
+### 1. Lấy danh sách cancel reasons active
+
+```sql
+SELECT id, code, name, description
+FROM vp_prod_aux_task_laundry.task_cancel_reason
+WHERE hotelId = {hotel_id}
+  AND isDeleted = 0
+ORDER BY name ASC;
+```
+
+### 2. Đếm reasons theo organization
+
+```sql
+SELECT organizationId, count() as reason_count
+FROM vp_prod_aux_task_laundry.task_cancel_reason
+WHERE isDeleted = 0
+GROUP BY organizationId
+ORDER BY reason_count DESC;
+```
+
+### 3. Tìm reasons không có description
+
+```sql
+SELECT id, code, name
+FROM vp_prod_aux_task_laundry.task_cancel_reason
+WHERE description IS NULL
+  AND isDeleted = 0;
+```
+
+### 4. Cancel reasons theo hotel
+
+```sql
+SELECT hotelId, count() as reason_count
+FROM vp_prod_aux_task_laundry.task_cancel_reason
+WHERE isDeleted = 0
+GROUP BY hotelId
+ORDER BY reason_count DESC
+LIMIT 20;
+```
+
+### 5. Kiểm tra reasons được sử dụng trong tasks
+
+```sql
+SELECT tcr.id, tcr.code, tcr.name, count(t.id) as cancel_count
+FROM vp_prod_aux_task_laundry.task_cancel_reason tcr
+LEFT JOIN vp_prod_aux_task_laundry.task t ON tcr.id = t.cancelReasonId
+WHERE tcr.isDeleted = 0
+GROUP BY tcr.id, tcr.code, tcr.name
+HAVING cancel_count > 0
+ORDER BY cancel_count DESC;
+```
+
+---
+
+## 📝 Lịch Sử Cập Nhật Tài Liệu
+
+| Ngày | Người cập nhật | Nội dung |
+|------|---------------|----------|
+| 2026-04-14 12:05:00 | DA2 | Rewrite theo db-doc v26 |
+
+---
+
+*Document generated by DA2 - Data Analysis Agent*  
+*Last updated: 2026-04-14*  
+*Data source: Bytehouse - vp_prod_aux_task_laundry.task_cancel_reason*

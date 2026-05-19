@@ -1,0 +1,116 @@
+📊 Bắt đầu phân tích bảng: vp_prod_pms_fnb.Users
+======================================================================
+
+✅ BƯỚC 1: Lấy cấu trúc bảng
+Tên trường                     Kiểu dữ liệu        
+--------------------------------------------------
+Id                             FixedString(16)     
+IsDelete                       Int8                
+CreatedDate                    DateTime64(6)       
+CreatedBy                      FixedString(16)     
+ModifiedDate                   Nullable(DateTime64(6))
+ModifiedBy                     Nullable(FixedString(16))
+UserName                       Nullable(String)    
+FirstName                      Nullable(String)    
+LastName                       Nullable(String)    
+Email                          Nullable(String)    
+Status                         Int32               
+RefUserId                      Nullable(String)    
+OutletId                       Nullable(FixedString(16))
+Organization                   Nullable(String)    
+OrganizationId                 Nullable(FixedString(16))
+
+✅ BƯỚC 2: Lấy mẫu 10.000 bản ghi
+✅ Đã tải 9916 dòng vào file tạm
+📊 Số cột: 15 (đã xử lý Time(3) columns)
+
+✅ BƯỚC 3: Phân tích dữ liệu mẫu
+
+📈 Thống kê tổng quan:
+  - Tổng số cột: 15
+  - Tổng số dòng mẫu: 9916
+  - Tỷ lệ NULL trung bình: 14.36%
+
+🔍 Phân tích từng cột:
+  Id:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 9916
+    └ Tỷ lệ NULL: 0.0%
+  IsDelete:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 9916
+  CreatedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 9780
+    └ Tỷ lệ NULL: 0.0%
+  CreatedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 225
+    └ Tỷ lệ NULL: 0.0%
+  ModifiedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 5015
+    └ Tỷ lệ NULL: 49.4%
+  ModifiedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 246
+    └ Tỷ lệ NULL: 49.4%
+  UserName:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 8595
+    └ Tỷ lệ NULL: 0.0%
+  FirstName:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 4310
+    └ Tỷ lệ NULL: 4.9%
+  LastName:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 4617
+    └ Tỷ lệ NULL: 11.7%
+  Email:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 8595
+    └ Tỷ lệ NULL: 0.0%
+  Status:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        1: 9916
+  RefUserId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 9916
+    └ Tỷ lệ NULL: 0.0%
+  OutletId:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  Organization:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 7
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        vinpearl: 6977
+        melia-vinpearl: 1585
+        HMSTest: 869
+        hmstest: 430
+        vec: 38
+  OrganizationId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 7
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        : 6975
+        b'gen VP.E\\xb7\\x91\\xb0\\xda\\x17\\xa2\\x84A': 1585
+        b'\\xc5]\\xe7\\x83{QQH\\xb3M\\xbc\\xebk\\xc0\\xc2\\x1a': 1299
+        b'\\x1d\\xa3T\\xe5\\xcb<\\xa8B\\x9b\\xee\\xdf\\x8d\\xf4\\xb9\\xf8\\x87': 38
+        b'\\x08r\\xe4bm\\xd4\\x89N\\xaf,\\x8f\\xe0\\xe81\\x13I': 16
+
+✅ BƯỚC 4: Lưu file mẫu dữ liệu
+✅ File mẫu 10.000 dòng được lưu tại: output/bytehouse-doc/vp_prod_pms_fnb/tmp/vp_prod_pms_fnb_Users_sample.csv
+⚠️  File này sẽ được tự động xóa sau 24 giờ
+
+✅ HOÀN THÀNH PHÂN TÍCH BẢNG

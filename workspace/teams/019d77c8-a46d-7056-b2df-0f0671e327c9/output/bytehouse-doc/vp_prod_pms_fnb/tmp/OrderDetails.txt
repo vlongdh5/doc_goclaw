@@ -1,0 +1,585 @@
+📊 Bắt đầu phân tích bảng: vp_prod_pms_fnb.OrderDetails
+======================================================================
+
+✅ BƯỚC 1: Lấy cấu trúc bảng
+Tên trường                     Kiểu dữ liệu        
+--------------------------------------------------
+Id                             FixedString(16)     
+IsDelete                       Int8                
+CreatedDate                    DateTime64(6)       
+CreatedBy                      FixedString(16)     
+ModifiedDate                   Nullable(DateTime64(6))
+ModifiedBy                     Nullable(FixedString(16))
+MenuItemId                     Nullable(FixedString(16))
+ItemId                         Nullable(FixedString(16))
+ItemCategoryId                 Nullable(FixedString(16))
+ItemCategoryName               Nullable(String)    
+ItemCode                       Nullable(String)    
+ItemType                       Nullable(Int32)     
+ItemTransctionCode             Nullable(String)    
+EntityType                     Int32               
+OrderId                        FixedString(16)     
+OutletId                       Nullable(FixedString(16))
+ItemName                       Nullable(String)    
+ItemShortName                  Nullable(String)    
+Quantity                       Decimal(21, 3)      
+QuantityShare                  Int32               
+Comment                        Nullable(String)    
+OrderDetailStatus              Int32               
+CancelReason                   Nullable(String)    
+Price                          Decimal(21, 3)      
+TotalPrice                     Decimal(21, 3)      
+Tax                            Nullable(Decimal(21, 3))
+SVC                            Nullable(Decimal(21, 3))
+Discount                       Nullable(Decimal(21, 3))
+SCT                            Decimal(21, 3)      
+TotalPriceAfterDiscount        Nullable(Decimal(21, 3))
+TransactionCode                Nullable(String)    
+BusinessDate                   Nullable(DateTime64(6))
+SentDate                       Nullable(DateTime64(6))
+IsSync                         Int8                
+PrinterIds                     Nullable(String)    
+RootId                         Nullable(FixedString(16))
+ParentId                       Nullable(FixedString(16))
+DiscountName                   Nullable(String)    
+DiscountNote                   Nullable(String)    
+DiscountValue                  Nullable(Decimal(21, 3))
+TaxValue                       Nullable(Decimal(21, 3))
+SVCValue                       Nullable(Decimal(21, 3))
+SCTValue                       Nullable(Decimal(21, 3))
+TotalPriceNotRound             Nullable(Decimal(21, 3))
+DiscountNotRound               Nullable(Decimal(21, 3))
+SubTotal                       Nullable(Decimal(21, 3))
+SubTotalNotRound               Nullable(Decimal(21, 3))
+DiscountSCT                    Nullable(Decimal(21, 3))
+DiscountSVC                    Nullable(Decimal(21, 3))
+DiscountTax                    Nullable(Decimal(21, 3))
+DiscountNetPrice               Nullable(Decimal(21, 3))
+DiscountTotalSCT               Nullable(Decimal(21, 3))
+DiscountTotalSVC               Nullable(Decimal(21, 3))
+DiscountTotalTax               Nullable(Decimal(21, 3))
+DiscountTotalNetPrice          Nullable(Decimal(21, 3))
+DiscountTotal                  Nullable(Decimal(21, 3))
+QuantitySAP                    Decimal(21, 3)      
+SeatNumberJson                 Nullable(String)    
+MenuId                         Nullable(FixedString(16))
+IsSyncSAP                      Int8                
+Organization                   Nullable(String)    
+OrganizationId                 Nullable(FixedString(16))
+UomName                        Nullable(String)    
+UomCode                        Nullable(String)    
+UomIsAllowedDecimal            Int8                
+UomNumberOfDecimalPlaces       Int32               
+QtyNumerator                   Nullable(Decimal(65, 30))
+QtyDenominator                 Nullable(Int64)     
+Note                           Nullable(String)    
+IsCombo                        Nullable(Int8)      
+ComboId                        Nullable(FixedString(16))
+ComboCode                      Nullable(Int32)     
+TicketCode                     Nullable(String)    
+UomId                          Nullable(FixedString(16))
+Attribute                      Int32               
+IsModifiedPrice                Int8                
+Nature                         Nullable(Int32)     
+CondimentCode                  Nullable(String)    
+CondimentName                  Nullable(String)    
+ComboCodeString                Nullable(String)    
+PrintCount                     Int32               
+ClientId                       Nullable(String)    
+PropertyId                     Nullable(FixedString(16))
+IsCondiment                    Nullable(Int8)      
+IsCondimentGroup               Nullable(Int8)      
+CondimentUnitPrice             Nullable(Decimal(13, 4))
+CondimentTotalPrice            Nullable(Decimal(13, 4))
+IsCondimentNoPrice             Nullable(Int8)      
+CondimentSVC                   Nullable(Decimal(13, 4))
+CondimentSCT                   Nullable(Decimal(13, 4))
+CondimentTax                   Nullable(Decimal(13, 4))
+CompletedTime                  Nullable(DateTime)  
+CompletedBy                    Nullable(FixedString(16))
+ImageUrls                      Nullable(String)    
+
+✅ BƯỚC 2: Lấy mẫu 10.000 bản ghi
+✅ Đã tải 10000 dòng vào file tạm
+📊 Số cột: 94 (đã xử lý Time(3) columns)
+
+✅ BƯỚC 3: Phân tích dữ liệu mẫu
+
+📈 Thống kê tổng quan:
+  - Tổng số cột: 94
+  - Tổng số dòng mẫu: 10000
+  - Tỷ lệ NULL trung bình: 30.54%
+
+🔍 Phân tích từng cột:
+  Id:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 10000
+    └ Tỷ lệ NULL: 0.0%
+  IsDelete:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 9999
+        1: 1
+  CreatedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 10000
+    └ Tỷ lệ NULL: 0.0%
+  CreatedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1443
+    └ Tỷ lệ NULL: 0.0%
+  ModifiedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 5237
+    └ Tỷ lệ NULL: 47.6%
+  ModifiedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 929
+    └ Tỷ lệ NULL: 47.6%
+  MenuItemId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 4648
+    └ Tỷ lệ NULL: 1.2%
+  ItemId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 4008
+    └ Tỷ lệ NULL: 1.1%
+  ItemCategoryId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 183
+    └ Tỷ lệ NULL: 0.0%
+  ItemCategoryName:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 43
+    └ Tỷ lệ NULL: 97.9%
+  ItemCode:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 2917
+    └ Tỷ lệ NULL: 0.0%
+  ItemType:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 10000
+  ItemTransctionCode:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 122
+    └ Tỷ lệ NULL: 58.3%
+  EntityType:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        3: 10000
+  OrderId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 9994
+    └ Tỷ lệ NULL: 0.0%
+  OutletId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 460
+    └ Tỷ lệ NULL: 0.0%
+  ItemName:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 3144
+    └ Tỷ lệ NULL: 0.0%
+  ItemShortName:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 3337
+    └ Tỷ lệ NULL: 2.2%
+  Quantity:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 134
+    └ Tỷ lệ NULL: 0.0%
+  QuantityShare:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 31
+    └ Tỷ lệ NULL: 0.0%
+  Comment:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 418
+    └ Tỷ lệ NULL: 95.2%
+  OrderDetailStatus:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 7
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        2: 5239
+        3: 4495
+        4: 91
+        999: 79
+        5: 75
+  CancelReason:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 156
+    └ Tỷ lệ NULL: 97.5%
+  Price:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 700
+    └ Tỷ lệ NULL: 0.0%
+  TotalPrice:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 499
+    └ Tỷ lệ NULL: 0.0%
+  Tax:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 568
+    └ Tỷ lệ NULL: 0.0%
+  SVC:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 522
+    └ Tỷ lệ NULL: 0.0%
+  Discount:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 49
+    └ Tỷ lệ NULL: 0.0%
+  SCT:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 15
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0.0: 9980
+        335664.336: 3
+        125874.126: 3
+        377622.378: 2
+        272727.273: 2
+  TotalPriceAfterDiscount:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 574
+    └ Tỷ lệ NULL: 0.0%
+  TransactionCode:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 122
+    └ Tỷ lệ NULL: 58.3%
+  BusinessDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 339
+    └ Tỷ lệ NULL: 68.7%
+  SentDate:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  IsSync:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 10000
+  PrinterIds:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 61
+    └ Tỷ lệ NULL: 98.9%
+  RootId:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  ParentId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 248
+    └ Tỷ lệ NULL: 97.5%
+  DiscountName:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 19
+    └ Tỷ lệ NULL: 99.3%
+  DiscountNote:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 51
+    └ Tỷ lệ NULL: 99.3%
+  DiscountValue:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 35
+    └ Tỷ lệ NULL: 0.0%
+  TaxValue:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 7
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        8: 7884
+        10: 2026
+        7: 69
+        16: 10
+        20: 5
+  SVCValue:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 3
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 5501
+        5: 4484
+        10: 15
+  SCTValue:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 3
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 9980
+        30: 19
+        5: 1
+  TotalPriceNotRound:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 608
+    └ Tỷ lệ NULL: 0.0%
+  DiscountNotRound:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 49
+    └ Tỷ lệ NULL: 0.0%
+  SubTotal:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 973
+    └ Tỷ lệ NULL: 0.0%
+  SubTotalNotRound:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 1380
+    └ Tỷ lệ NULL: 0.0%
+  DiscountSCT:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 3
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 9998
+        377622: 1
+        104895: 1
+  DiscountSVC:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 43
+    └ Tỷ lệ NULL: 0.0%
+  DiscountTax:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 54
+    └ Tỷ lệ NULL: 0.0%
+  DiscountNetPrice:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 60
+    └ Tỷ lệ NULL: 0.0%
+  DiscountTotalSCT:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 8
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 9993
+        81818: 1
+        113287: 1
+        94406: 1
+        209790: 1
+  DiscountTotalSVC:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 284
+    └ Tỷ lệ NULL: 0.0%
+  DiscountTotalTax:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 362
+    └ Tỷ lệ NULL: 0.0%
+  DiscountTotalNetPrice:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 381
+    └ Tỷ lệ NULL: 0.0%
+  DiscountTotal:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 257
+    └ Tỷ lệ NULL: 0.0%
+  QuantitySAP:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 134
+    └ Tỷ lệ NULL: 0.0%
+  SeatNumberJson:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 100.0%
+  MenuId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1994
+    └ Tỷ lệ NULL: 1.2%
+  IsSyncSAP:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 10000
+  Organization:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 5
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        vinpearl: 8795
+        melia-vinpearl: 1196
+        DemoOrg: 7
+        vingroup: 1
+        hmstest: 1
+  OrganizationId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 4
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        : 8796
+        b'gen VP.E\\xb7\\x91\\xb0\\xda\\x17\\xa2\\x84A': 1196
+        b'\\x08r\\xe4bm\\xd4\\x89N\\xaf,\\x8f\\xe0\\xe81\\x13I': 7
+        b'\\xc5]\\xe7\\x83{QQH\\xb3M\\xbc\\xebk\\xc0\\xc2\\x1a': 1
+  UomName:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 44
+    └ Tỷ lệ NULL: 2.5%
+  UomCode:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 41
+    └ Tỷ lệ NULL: 2.5%
+  UomIsAllowedDecimal:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 9959
+        1: 41
+  UomNumberOfDecimalPlaces:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 9959
+        2: 41
+  QtyNumerator:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 116
+    └ Tỷ lệ NULL: 2.0%
+  QtyDenominator:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 32
+    └ Tỷ lệ NULL: 2.0%
+  Note:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 28
+    └ Tỷ lệ NULL: 99.5%
+  IsCombo:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 10000
+  ComboId:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  ComboCode:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 3.1%
+    └ Top giá trị phổ biến:
+        0.0: 9690
+  TicketCode:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  UomId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 55
+    └ Tỷ lệ NULL: 12.1%
+  Attribute:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 10000
+  IsModifiedPrice:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 8953
+        1: 1047
+  Nature:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  CondimentCode:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  CondimentName:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  ComboCodeString:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  PrintCount:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 10000
+  ClientId:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 5107
+    └ Tỷ lệ NULL: 48.9%
+  PropertyId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 49
+    └ Tỷ lệ NULL: 54.2%
+  IsCondiment:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 9873
+        1: 127
+  IsCondimentGroup:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 9943
+        1: 57
+  CondimentUnitPrice:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 13
+    └ Tỷ lệ NULL: 99.4%
+  CondimentTotalPrice:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 10
+    └ Tỷ lệ NULL: 99.4%
+  IsCondimentNoPrice:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 75.1%
+    └ Top giá trị phổ biến:
+        0.0: 2475
+        1.0: 12
+  CondimentSVC:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 99.4%
+  CondimentSCT:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 99.4%
+  CondimentTax:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 13
+    └ Tỷ lệ NULL: 99.4%
+  CompletedTime:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  CompletedBy:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  ImageUrls:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 7
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        []: 9994
+        ["https://statics.product.cloudhms.io/customer-files/095ffa71-6269-4e73-95b9-9cfe9c920f20/2025/12/23/045509-a4972220-05b9-44ca-b887-740dde7fb59b.jpg"]: 1
+        ["https://statics.product.cloudhms.io/customer-files/095ffa71-6269-4e73-95b9-9cfe9c920f20/2025/12/23/045454-1359c8e0-a3f1-41dd-9dd1-d0991664b501.jpg"]: 1
+        ["https://statics.product.cloudhms.io/customer-files/095ffa71-6269-4e73-95b9-9cfe9c920f20/2025/12/23/045915-b1e163a5-75b8-4371-aed0-9ec1bb037ea6.jpg"]: 1
+        ["https://statics.product.cloudhms.io/customer-files/38643830-3038-6161-2d36-3036652d3439/2024/12/4/034113-229142bf-0c7f-4310-adaf-637189d6ddbb.png"]: 1
+
+✅ BƯỚC 4: Lưu file mẫu dữ liệu
+✅ File mẫu 10.000 dòng được lưu tại: output/bytehouse-doc/vp_prod_pms_fnb/tmp/vp_prod_pms_fnb_OrderDetails_sample.csv
+⚠️  File này sẽ được tự động xóa sau 24 giờ
+
+✅ HOÀN THÀNH PHÂN TÍCH BẢNG

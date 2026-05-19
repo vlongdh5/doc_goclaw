@@ -1,0 +1,203 @@
+erDiagram
+    %% Core Tables
+    task {
+        string id PK
+        int32 code UK
+        string serialNumber
+        string guestId FK
+        string guestName
+        string reservationId FK
+        string confirmationNumber
+        string itineraryNumber
+        string name
+        string note
+        string specialRequest
+        string comment
+        float64 totalPrice
+        int32 totalSLA
+        int8 allowCharge
+        datetime64 startTime
+        datetime64 endTime
+        datetime64 dueDate
+        float32 order
+        Enum8 state
+        Enum8 group
+        Enum8 priority
+        int8 status
+        Enum8 taskLevel
+        string serviceId FK
+        string assigneedId FK
+        string assigneedName
+        string reporterId FK
+        string roomId FK
+        string roomNumber
+        string areaId FK
+        string areaName
+        Enum8 areaType
+        string cancelReasonId FK
+        string parentTaskId FK
+        string hotelId FK
+        string classType
+        string organizationId FK
+        datetime64 createdAt
+        datetime64 updatedAt
+        string createdBy
+        string updatedBy
+        int8 isDeleted
+        string tmType
+        int32 tmCode
+        Enum8 operationType
+        string source
+        int32 reminder
+    }
+
+    task_item {
+        string id PK
+        string code UK
+        string name
+        string description
+        int32 order
+        float32 weight
+        string unit
+        string hotelId FK
+        string classType
+        string organizationId FK
+        string source
+        int8 status
+        datetime64 createdAt
+        datetime64 updatedAt
+        string createdBy
+        string updatedBy
+        int8 isDeleted
+    }
+
+    task_service {
+        string id PK
+        string code UK
+        string name
+        string description
+        int8 order
+        int32 cost
+        Enum8 costType
+        int32 sla
+        string hotelId FK
+        string classType
+        string organizationId FK
+        int8 status
+        datetime64 createdAt
+        datetime64 updatedAt
+        string createdBy
+        string updatedBy
+        int8 isDeleted
+    }
+
+    task_job {
+        string id PK
+        string code UK
+        string name
+        string description
+        int8 order
+        int32 defaultPrice
+        int32 defaultSLA
+        string transactionCode
+        Enum8 type
+        string hotelId FK
+        string classType
+        string organizationId FK
+        string source
+        int8 status
+        datetime64 createdAt
+        datetime64 updatedAt
+        string createdBy
+        string updatedBy
+        int8 isDeleted
+    }
+
+    task_group {
+        string id PK
+        string code UK
+        string name
+        string description
+        Enum8 category
+        string parentGroupId FK
+        string hotelId FK
+        string classType
+        string organizationId FK
+        int8 status
+        datetime64 createdAt
+        datetime64 updatedAt
+        string createdBy
+        string updatedBy
+        int8 isDeleted
+    }
+
+    task_discount {
+        string id PK
+        string code UK
+        string name
+        int32 percent
+        float64 price
+        string description
+        datetime64 expiredAt
+        string hotelId FK
+        string classType
+        string organizationId FK
+        int8 status
+        datetime64 createdAt
+        datetime64 updatedAt
+        string createdBy
+        string updatedBy
+        int8 isDeleted
+    }
+
+    task_cancel_reason {
+        string id PK
+        string code UK
+        string name
+        string description
+        string cancelReasonId FK
+        string hotelId FK
+        string classType
+        string organizationId FK
+        int8 status
+        datetime64 createdAt
+        datetime64 updatedAt
+        string createdBy
+        string updatedBy
+        int8 isDeleted
+    }
+
+    %% Relationships - Internal
+    task_service ||--o{ task : "provides_service"
+    task_cancel_reason ||--o{ task : "explains_cancellation"
+    task ||--o{ task : "has_subtasks"
+    task_group ||--o{ task_group : "has_child_groups"
+    task_cancel_reason ||--o{ task_cancel_reason : "has_child_reasons"
+
+    %% External References (commented - different database)
+    %% task }o--|| guest : "belongs_to"
+    %% task }o--|| reservation : "belongs_to"
+    %% task }o--|| user : "assigned_to"
+    %% task }o--|| user : "reported_by"
+    %% task }o--|| room : "located_at"
+    %% task }o--|| area : "located_at"
+    %% task }o--|| hotel : "belongs_to"
+    %% task }o--|| organization : "belongs_to"
+
+    %% task_item }o--|| hotel : "belongs_to"
+    %% task_item }o--|| organization : "belongs_to"
+
+    %% task_service }o--|| hotel : "belongs_to"
+    %% task_service }o--|| organization : "belongs_to"
+
+    %% task_job }o--|| hotel : "belongs_to"
+    %% task_job }o--|| organization : "belongs_to"
+
+    %% task_group }o--|| hotel : "belongs_to"
+    %% task_group }o--|| organization : "belongs_to"
+
+    %% task_discount }o--|| hotel : "belongs_to"
+    %% task_discount }o--|| organization : "belongs_to"
+
+    %% task_cancel_reason }o--|| hotel : "belongs_to"
+    %% task_cancel_reason }o--|| organization : "belongs_to"

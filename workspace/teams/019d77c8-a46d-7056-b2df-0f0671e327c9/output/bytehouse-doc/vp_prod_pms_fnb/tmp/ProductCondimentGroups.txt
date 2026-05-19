@@ -1,0 +1,131 @@
+📊 Bắt đầu phân tích bảng: vp_prod_pms_fnb.ProductCondimentGroups
+======================================================================
+
+✅ BƯỚC 1: Lấy cấu trúc bảng
+Tên trường                     Kiểu dữ liệu        
+--------------------------------------------------
+Id                             FixedString(16)     
+IsDelete                       Int8                
+CreatedDate                    DateTime64(6)       
+CreatedBy                      FixedString(16)     
+ModifiedDate                   Nullable(DateTime64(6))
+ModifiedBy                     Nullable(FixedString(16))
+Name                           String              
+Code                           String              
+IsActive                       Int8                
+IsNoPrice                      Int8                
+MinSelection                   Nullable(Int8)      
+MaxSelection                   Nullable(Int8)      
+AppliedProductsCount           Int32               
+PropertyId                     FixedString(16)     
+Organization                   Nullable(String)    
+OrganizationId                 Nullable(FixedString(16))
+
+✅ BƯỚC 2: Lấy mẫu 10.000 bản ghi
+✅ Đã tải 1219 dòng vào file tạm
+📊 Số cột: 16 (đã xử lý Time(3) columns)
+
+✅ BƯỚC 3: Phân tích dữ liệu mẫu
+
+📈 Thống kê tổng quan:
+  - Tổng số cột: 16
+  - Tổng số dòng mẫu: 1219
+  - Tỷ lệ NULL trung bình: 1.32%
+
+🔍 Phân tích từng cột:
+  Id:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1219
+    └ Tỷ lệ NULL: 0.0%
+  IsDelete:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 1015
+        1: 204
+  CreatedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1219
+    └ Tỷ lệ NULL: 0.0%
+  CreatedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 82
+    └ Tỷ lệ NULL: 0.0%
+  ModifiedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1124
+    └ Tỷ lệ NULL: 5.2%
+  ModifiedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 96
+    └ Tỷ lệ NULL: 5.2%
+  Name:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 815
+    └ Tỷ lệ NULL: 3.0%
+  Code:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 580
+    └ Tỷ lệ NULL: 0.0%
+  IsActive:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        1: 1197
+        0: 22
+  IsNoPrice:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        1: 883
+        0: 336
+  MinSelection:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 7
+    └ Tỷ lệ NULL: 3.7%
+    └ Top giá trị phổ biến:
+        1.0: 544
+        2.0: 290
+        0.0: 244
+        3.0: 54
+        4.0: 25
+  MaxSelection:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 19
+    └ Tỷ lệ NULL: 4.1%
+  AppliedProductsCount:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 26
+    └ Tỷ lệ NULL: 0.0%
+  PropertyId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 76
+    └ Tỷ lệ NULL: 0.0%
+  Organization:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 5
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        vinpearl: 946
+        melia-vinpearl: 227
+        hmstest: 33
+        DemoOrg: 7
+        HMSTest: 6
+  OrganizationId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 4
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        : 946
+        b'gen VP.E\\xb7\\x91\\xb0\\xda\\x17\\xa2\\x84A': 227
+        b'\\xc5]\\xe7\\x83{QQH\\xb3M\\xbc\\xebk\\xc0\\xc2\\x1a': 39
+        b'\\x08r\\xe4bm\\xd4\\x89N\\xaf,\\x8f\\xe0\\xe81\\x13I': 7
+
+✅ BƯỚC 4: Lưu file mẫu dữ liệu
+✅ File mẫu 10.000 dòng được lưu tại: output/bytehouse-doc/vp_prod_pms_fnb/tmp/vp_prod_pms_fnb_ProductCondimentGroups_sample.csv
+⚠️  File này sẽ được tự động xóa sau 24 giờ
+
+✅ HOÀN THÀNH PHÂN TÍCH BẢNG

@@ -1,0 +1,164 @@
+📊 Bắt đầu phân tích bảng: vp_prod_pms_fnb.Outlets
+======================================================================
+
+✅ BƯỚC 1: Lấy cấu trúc bảng
+Tên trường                     Kiểu dữ liệu        
+--------------------------------------------------
+Id                             FixedString(16)     
+IsDelete                       Int8                
+CreatedDate                    DateTime64(6)       
+CreatedBy                      FixedString(16)     
+ModifiedDate                   Nullable(DateTime64(6))
+ModifiedBy                     Nullable(FixedString(16))
+Code                           Nullable(String)    
+Name                           Nullable(String)    
+CheckCode                      Nullable(String)    
+PropertyId                     FixedString(16)     
+ReferenceId                    Nullable(String)    
+Address                        Nullable(String)    
+Capacity                       Nullable(Int32)     
+PhoneNumber                    Nullable(String)    
+CostCenter                     Nullable(String)    
+Description                    Nullable(String)    
+OperationTime                  Nullable(String)    
+Status                         Nullable(Int32)     
+FilePath                       Nullable(Int8)      
+Organization                   Nullable(String)    
+OrganizationId                 Nullable(FixedString(16))
+OutletType                     Int32               
+NumOfStaff                     Nullable(Int32)     
+
+✅ BƯỚC 2: Lấy mẫu 10.000 bản ghi
+✅ Đã tải 778 dòng vào file tạm
+📊 Số cột: 23 (đã xử lý Time(3) columns)
+
+✅ BƯỚC 3: Phân tích dữ liệu mẫu
+
+📈 Thống kê tổng quan:
+  - Tổng số cột: 23
+  - Tổng số dòng mẫu: 778
+  - Tỷ lệ NULL trung bình: 24.15%
+
+🔍 Phân tích từng cột:
+  Id:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 778
+    └ Tỷ lệ NULL: 0.0%
+  IsDelete:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 732
+        1: 46
+  CreatedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 695
+    └ Tỷ lệ NULL: 0.0%
+  CreatedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 59
+    └ Tỷ lệ NULL: 0.9%
+  ModifiedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 665
+    └ Tỷ lệ NULL: 12.6%
+  ModifiedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 67
+    └ Tỷ lệ NULL: 12.6%
+  Code:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 99
+    └ Tỷ lệ NULL: 3.0%
+  Name:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 489
+    └ Tỷ lệ NULL: 0.0%
+  CheckCode:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 98
+    └ Tỷ lệ NULL: 3.6%
+  PropertyId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 94
+    └ Tỷ lệ NULL: 0.0%
+  ReferenceId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 778
+    └ Tỷ lệ NULL: 0.0%
+  Address:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 13
+    └ Tỷ lệ NULL: 96.4%
+  Capacity:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 47
+    └ Tỷ lệ NULL: 0.0%
+  PhoneNumber:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 8
+    └ Tỷ lệ NULL: 97.8%
+  CostCenter:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 41
+    └ Tỷ lệ NULL: 76.3%
+  Description:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 242
+    └ Tỷ lệ NULL: 53.3%
+  OperationTime:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 73
+    └ Tỷ lệ NULL: 0.9%
+  Status:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        1: 755
+        0: 23
+  FilePath:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 80.8%
+    └ Top giá trị phổ biến:
+        0.0: 149
+  Organization:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 5
+    └ Tỷ lệ NULL: 17.6%
+    └ Top giá trị phổ biến:
+        vinpearl: 428
+        melia-vinpearl: 106
+        hmstest: 69
+        HMSTest: 26
+        DemoOrg: 12
+  OrganizationId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 5
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        : 551
+        b'gen VP.E\\xb7\\x91\\xb0\\xda\\x17\\xa2\\x84A': 107
+        b'\\xc5]\\xe7\\x83{QQH\\xb3M\\xbc\\xebk\\xc0\\xc2\\x1a': 106
+        b'\\x08r\\xe4bm\\xd4\\x89N\\xaf,\\x8f\\xe0\\xe81\\x13I': 12
+        b'\\x1d\\xa3T\\xe5\\xcb<\\xa8B\\x9b\\xee\\xdf\\x8d\\xf4\\xb9\\xf8\\x87': 2
+  OutletType:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 3
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 727
+        2: 33
+        1: 18
+  NumOfStaff:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 3
+    └ Tỷ lệ NULL: 99.6%
+
+✅ BƯỚC 4: Lưu file mẫu dữ liệu
+✅ File mẫu 10.000 dòng được lưu tại: output/bytehouse-doc/vp_prod_pms_fnb/tmp/vp_prod_pms_fnb_Outlets_sample.csv
+⚠️  File này sẽ được tự động xóa sau 24 giờ
+
+✅ HOÀN THÀNH PHÂN TÍCH BẢNG

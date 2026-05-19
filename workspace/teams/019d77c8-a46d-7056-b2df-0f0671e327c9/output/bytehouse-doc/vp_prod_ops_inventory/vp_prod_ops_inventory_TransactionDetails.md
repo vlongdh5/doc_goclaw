@@ -1,0 +1,183 @@
+# Tài Liệu Kỹ Thuật: vp_prod_ops_inventory.TransactionDetails
+
+## 📋 Tổng Quan
+
+| Thuộc tính | Giá trị |
+|------------|---------|
+| **Database** | `vp_prod_ops_inventory` |
+| **Table** | `TransactionDetails` |
+| **Mục đích** | Lưu trữ chi tiết từng item trong giao dịch nhập/xuất kho |
+| **Phân loại** | Core |
+
+---
+
+## 📊 Cấu Trúc Bảng Chi Tiết
+
+**Tổng số trường:** 22  
+**Tổng số bản ghi:** 1,210
+
+### Nhóm 1: Trường Khóa và Định Danh
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 1 | `Id` | FixedString(16) | ❌ | **PK** - Định danh duy nhất detail | ❌ |
+| 2 | `TransactionId` | FixedString(16) | ❌ | FK - Transaction cha | ❌ |
+| 3 | `ItemId` | FixedString(16) | ❌ | FK - Item chi tiết | ❌ |
+
+### Nhóm 2: Thông Tin Nghiệp Vụ
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 4 | `UomId` | Nullable(FixedString(16)) | ✅ | FK - Đơn vị tính | ❌ |
+| 5 | `Exchange` | Int32 | ❌ | Hệ số quy đổi | ❌ |
+| 6 | `Quantity` | Int32 | ❌ | Số lượng | ❌ |
+| 7 | `Price` | Decimal(18, 2) | ❌ | Đơn giá | ❌ |
+| 8 | `Cost` | Decimal(18, 2) | ❌ | Giá vốn | ❌ |
+
+### Nhóm 3: Tài Chính
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 9 | `Discount` | Nullable(String) | ✅ | Discount % | ❌ |
+| 10 | `DiscountAmount` | Nullable(Decimal(18, 2)) | ❌ | Tiền discount | ❌ |
+| 11 | `TaxId` | Nullable(FixedString(16)) | ✅ | FK - Mã thuế | ❌ |
+| 12 | `Tax` | Nullable(String) | ✅ | Thuế % | ❌ |
+| 13 | `TaxAmount` | Nullable(Decimal(18, 2)) | ❌ | Tiền thuế | ❌ |
+| 14 | `Amount` | Decimal(18, 2) | ❌ | Thành tiền | ❌ |
+
+### Nhóm 4: Thời Gian & Ghi Chú
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 15 | `StartDate` | Nullable(DateTime64(6)) | ✅ | Ngày bắt đầu | ❌ |
+| 16 | `EndDate` | Nullable(DateTime64(6)) | ✅ | Ngày kết thúc | ❌ |
+| 17 | `Notes` | Nullable(String) | ✅ | Ghi chú chi tiết | ❌ |
+| 18 | `Returned` | Int32 | ❌ | Số lượng trả lại | ❌ |
+
+### Nhóm 5: Audit Trail
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 19 | `CreatedDate` | DateTime64(6) | ❌ | Thời gian tạo | ❌ |
+| 20 | `CreatedBy` | FixedString(16) | ❌ | User tạo | ❌ |
+| 21 | `ModifiedDate` | Nullable(DateTime64(6)) | ✅ | Thời gian sửa cuối | ❌ |
+| 22 | `ModifiedBy` | Nullable(FixedString(16)) | ✅ | User sửa cuối | ❌ |
+
+---
+
+## 📈 Phân Tích Nhanh
+
+### Số lượng bản ghi
+- **Sample:** 1,210 bản ghi
+
+### Kiểm tra NULL các trường quan trọng
+
+| Trường | Số NULL | Tỷ lệ | Đánh giá |
+|--------|---------|-------|----------|
+| TransactionId | 0 | 0.00% | ✅ Tốt |
+| ItemId | 0 | 0.00% | ✅ Tốt |
+| Quantity | 0 | 0.00% | ✅ Tốt |
+| UomId | 137 | 11.32% | ⚠️ 11% không có UOM |
+| Notes | 638 | 52.73% | ⚠️ 53% không có ghi chú |
+| Discount | 1210 | 100.00% | ⚠️ Tất cả NULL |
+
+**Nhận xét:**
+- Discount 100% NULL - không dùng discount ở level detail
+- Notes >50% NULL - nhiều items không có ghi chú
+
+### Phân bố Exchange
+
+| Value | Count | Tỷ lệ |
+|-------|-------|-------|
+| 1 | 1,077 | 89.01% |
+| 0 | 130 | 10.74% |
+| 20 | 3 | 0.25% |
+
+**Nhận xét:**
+- 89% records có exchange = 1 (không quy đổi)
+- Exchange = 0 có thể là lỗi data
+
+### Returned distribution
+
+| Value | Count | Tỷ lệ | Mô tả |
+|-------|-------|-------|-------|
+| 0 | 1,084 | 89.59% | Không trả lại |
+| 1 | 112 | 9.26% | Đã trả 1 phần |
+| 2 | 14 | 1.16% | Đã trả nhiều |
+
+**Nhận xét:**
+- 89.6% items không bị trả lại
+- ~10% có trả lại hàng
+
+### Numeric field stats (Quantity)
+
+| Metric | Giá trị |
+|--------|---------|
+| Min | 1 |
+| Max | 750 |
+| Unique values | 111 |
+
+**Nhận xét:**
+- Quantity range từ 1-750
+- Phù hợp với ItemStocks data
+
+---
+
+## 🛠️ Hướng Dẫn Query Mẫu
+
+### 1. Lấy chi tiết giao dịch theo ID
+
+```sql
+SELECT ItemId, Quantity, Price, Cost, Amount
+FROM vp_prod_ops_inventory.TransactionDetails
+WHERE TransactionId = {transaction_id};
+```
+
+### 2. Tổng số lượng item đã giao dịch
+
+```sql
+SELECT ItemId, sum(Quantity) as total_qty, sum(Amount) as total_amount
+FROM vp_prod_ops_inventory.TransactionDetails
+GROUP BY ItemId
+ORDER BY total_qty DESC;
+```
+
+### 3. Tìm items có trả lại hàng
+
+```sql
+SELECT TransactionId, ItemId, Quantity, Returned
+FROM vp_prod_ops_inventory.TransactionDetails
+WHERE Returned > 0;
+```
+
+### 4. Detail records không có UOM
+
+```sql
+SELECT Id, TransactionId, ItemId, Quantity
+FROM vp_prod_ops_inventory.TransactionDetails
+WHERE UomId IS NULL;
+```
+
+### 5. Top transactions theo số lượng items
+
+```sql
+SELECT TransactionId, count() as item_count
+FROM vp_prod_ops_inventory.TransactionDetails
+GROUP BY TransactionId
+ORDER BY item_count DESC
+LIMIT 20;
+```
+
+---
+
+## 📝 Lịch Sử Cập Nhật Tài Liệu
+
+| Ngày | Người cập nhật | Nội dung |
+|------|---------------|----------|
+| 2026-04-14 14:45:00 | DA2 | Tạo tài liệu |
+
+---
+
+*Document generated by DA2 - Data Analysis Agent*  
+*Last updated: 2026-04-14*  
+*Data source: Bytehouse - vp_prod_ops_inventory.TransactionDetails*

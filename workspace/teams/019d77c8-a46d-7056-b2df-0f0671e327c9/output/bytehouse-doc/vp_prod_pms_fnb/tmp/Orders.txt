@@ -1,0 +1,647 @@
+📊 Bắt đầu phân tích bảng: vp_prod_pms_fnb.Orders
+======================================================================
+
+✅ BƯỚC 1: Lấy cấu trúc bảng
+Tên trường                     Kiểu dữ liệu        
+--------------------------------------------------
+Id                             FixedString(16)     
+IsDelete                       Int8                
+CreatedDate                    DateTime64(6)       
+CreatedBy                      FixedString(16)     
+ModifiedDate                   Nullable(DateTime64(6))
+ModifiedBy                     Nullable(FixedString(16))
+PaymentDate                    Nullable(DateTime64(6))
+PaymentBy                      Nullable(FixedString(16))
+Code                           Nullable(String)    
+GuestName                      Nullable(String)    
+CookingTime                    Nullable(DateTime64(6))
+Comment                        Nullable(String)    
+SubTotal                       Nullable(Decimal(21, 3))
+Total                          Nullable(Decimal(21, 3))
+Tax                            Nullable(Decimal(21, 3))
+SVC                            Nullable(Decimal(21, 3))
+SCT                            Nullable(Decimal(21, 3))
+TotalNotRound                  Nullable(Decimal(21, 3))
+OrderType                      Nullable(Int32)     
+OrderSource                    Nullable(Int32)     
+TypeOfService                  Nullable(Int32)     
+TypeOfMeal                     Int32               
+CancelReason                   Nullable(String)    
+OrderStart                     Nullable(DateTime64(6))
+OrderEnd                       Nullable(DateTime64(6))
+OrderStatus                    Nullable(Int32)     
+StaffId                        Nullable(FixedString(16))
+OutletId                       Nullable(FixedString(16))
+RoomNumber                     Nullable(String)    
+GuestType                      Nullable(Int32)     
+RoomCharge                     Nullable(Int8)      
+OrderCode                      Nullable(String)    
+Cover                          Nullable(Int32)     
+Nationality                    Nullable(String)    
+SpecialRequest                 Nullable(String)    
+PropertyId                     Nullable(FixedString(16))
+PrinterId                      Nullable(FixedString(16))
+Discount                       Nullable(Decimal(21, 3))
+RoomId                         Nullable(String)    
+ReservationId                  Nullable(String)    
+ConfirmationNumber             Nullable(String)    
+PushRevenueInHouse             Nullable(Int8)      
+LastImpact                     Nullable(Int32)     
+BusinessDate                   Nullable(DateTime64(6))
+IsSync                         Nullable(Int8)      
+RootId                         Nullable(FixedString(16))
+ParentId                       Nullable(FixedString(16))
+TotalOrderDiscountDetail       Nullable(Decimal(21, 3))
+DiscountName                   Nullable(String)    
+DiscountNote                   Nullable(String)    
+DiscountValue                  Nullable(Decimal(21, 3))
+Rounding                       Nullable(Decimal(21, 3))
+SubTotalNotRound               Nullable(Decimal(21, 3))
+TaxNotRound                    Nullable(Decimal(21, 3))
+SVCNotRound                    Nullable(Decimal(21, 3))
+SCTNotRound                    Nullable(Decimal(21, 3))
+DiscountNotRound               Nullable(Decimal(21, 3))
+TotalOrderDiscountDetailNotRound Nullable(Decimal(21, 3))
+RefInfo                        Nullable(String)    
+PrintCount                     Nullable(Int32)     
+DiscountTotalSCT               Nullable(Decimal(21, 3))
+DiscountTotalSVC               Nullable(Decimal(21, 3))
+DiscountTotalTax               Nullable(Decimal(21, 3))
+DiscountTotalNetPrice          Nullable(Decimal(21, 3))
+PrintReceipt                   Nullable(Int32)     
+Tip                            Decimal(21, 3)      
+ProfileId                      Nullable(FixedString(16))
+Organization                   Nullable(String)    
+OrganizationId                 Nullable(FixedString(16))
+PosCode                        Nullable(String)    
+PosName                        Nullable(String)    
+VinIdRedeemedPoint             Decimal(21, 3)      
+VinIdRedeemedInvoice           Nullable(String)    
+VinIdAccumulatedInvoice        Nullable(String)    
+VinIdAccumulatedAmount         Decimal(21, 3)      
+VinIdAccumulatedPoint          Decimal(21, 3)      
+VinIdCardNumber                Nullable(String)    
+VinIdCardName                  Nullable(String)    
+Vin3sUserId                    Nullable(String)    
+Vin3sCardNumber                Nullable(String)    
+Vin3sFullName                  Nullable(String)    
+QRNumber                       Nullable(String)    
+QRUserName                     Nullable(String)    
+QRPhone                        Nullable(String)    
+Note                           Nullable(String)    
+DeviceType                     Nullable(String)    
+Platform                       Nullable(String)    
+ESignStatus                    Nullable(Int32)     
+Signer                         Nullable(String)    
+SignTime                       Nullable(DateTime)  
+VinClubAccumulatedPoint        Nullable(Decimal(13, 4))
+VinClubAccumulatedAmount       Nullable(Decimal(13, 4))
+VinClubRedeemedPoint           Nullable(Decimal(13, 4))
+VinClubRedeemedAmount          Nullable(Decimal(13, 4))
+LoyaltyProvider                Nullable(Int32)     
+PickupTimeStart                Nullable(DateTime)  
+PickupTimeEnd                  Nullable(DateTime)  
+SendKotTime                    Nullable(DateTime)  
+CompletedTime                  Nullable(DateTime)  
+CompletedBy                    Nullable(FixedString(16))
+ClosedTime                     Nullable(DateTime)  
+ClosedBy                       Nullable(FixedString(16))
+PrepareTime                    Nullable(Decimal(2, 0))
+
+✅ BƯỚC 2: Lấy mẫu 10.000 bản ghi
+✅ Đã tải 10000 dòng vào file tạm
+📊 Số cột: 103 (đã xử lý Time(3) columns)
+
+✅ BƯỚC 3: Phân tích dữ liệu mẫu
+
+📈 Thống kê tổng quan:
+  - Tổng số cột: 103
+  - Tổng số dòng mẫu: 10000
+  - Tỷ lệ NULL trung bình: 39.53%
+
+🔍 Phân tích từng cột:
+  Id:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 10000
+    └ Tỷ lệ NULL: 0.0%
+  IsDelete:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 10000
+  CreatedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 10000
+    └ Tỷ lệ NULL: 0.0%
+  CreatedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1514
+    └ Tỷ lệ NULL: 0.0%
+  ModifiedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 10000
+    └ Tỷ lệ NULL: 0.0%
+  ModifiedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1441
+    └ Tỷ lệ NULL: 0.1%
+  PaymentDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 9992
+    └ Tỷ lệ NULL: 0.1%
+  PaymentBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1441
+    └ Tỷ lệ NULL: 0.2%
+  Code:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 9968
+    └ Tỷ lệ NULL: 0.0%
+  GuestName:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 180
+    └ Tỷ lệ NULL: 98.2%
+  CookingTime:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 9997
+    └ Tỷ lệ NULL: 0.0%
+  Comment:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 23
+    └ Tỷ lệ NULL: 99.8%
+  SubTotal:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2311
+    └ Tỷ lệ NULL: 0.0%
+  Total:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1042
+    └ Tỷ lệ NULL: 0.0%
+  Tax:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1794
+    └ Tỷ lệ NULL: 0.0%
+  SVC:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1240
+    └ Tỷ lệ NULL: 0.0%
+  SCT:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 28
+    └ Tỷ lệ NULL: 0.0%
+  TotalNotRound:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1328
+    └ Tỷ lệ NULL: 0.0%
+  OrderType:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        1: 10000
+  OrderSource:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 3
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        2: 9974
+        7: 25
+        4: 1
+  TypeOfService:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        1: 10000
+  TypeOfMeal:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        2: 10000
+  CancelReason:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 15
+    └ Tỷ lệ NULL: 98.5%
+  OrderStart:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 10000
+    └ Tỷ lệ NULL: 0.0%
+  OrderEnd:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 10000
+    └ Tỷ lệ NULL: 0.0%
+  OrderStatus:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 6
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        4: 9577
+        9: 261
+        8: 97
+        5: 44
+        7: 20
+  StaffId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1500
+    └ Tỷ lệ NULL: 0.1%
+  OutletId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 461
+    └ Tỷ lệ NULL: 0.0%
+  RoomNumber:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 530
+    └ Tỷ lệ NULL: 91.3%
+  GuestType:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 10000
+  RoomCharge:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 10000
+  OrderCode:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  Cover:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 144
+    └ Tỷ lệ NULL: 0.0%
+  Nationality:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 31
+    └ Tỷ lệ NULL: 98.2%
+  SpecialRequest:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  PropertyId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 77
+    └ Tỷ lệ NULL: 0.0%
+  PrinterId:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  Discount:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 352
+    └ Tỷ lệ NULL: 0.0%
+  RoomId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 654
+    └ Tỷ lệ NULL: 91.3%
+  ReservationId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 757
+    └ Tỷ lệ NULL: 92.0%
+  ConfirmationNumber:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 820
+    └ Tỷ lệ NULL: 91.4%
+  PushRevenueInHouse:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  LastImpact:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 99.6%
+  BusinessDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1710
+    └ Tỷ lệ NULL: 0.0%
+  IsSync:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        1: 9668
+        0: 332
+  RootId:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  ParentId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 235
+    └ Tỷ lệ NULL: 97.6%
+  TotalOrderDiscountDetail:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 47
+    └ Tỷ lệ NULL: 0.0%
+  DiscountName:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 69
+    └ Tỷ lệ NULL: 92.5%
+  DiscountNote:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 731
+    └ Tỷ lệ NULL: 92.5%
+  DiscountValue:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 42
+    └ Tỷ lệ NULL: 0.0%
+  Rounding:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 8
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 9135
+        1: 445
+        -1: 382
+        2: 18
+        -2: 17
+  SubTotalNotRound:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 2392
+    └ Tỷ lệ NULL: 0.0%
+  TaxNotRound:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 2816
+    └ Tỷ lệ NULL: 0.0%
+  SVCNotRound:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 1710
+    └ Tỷ lệ NULL: 0.0%
+  SCTNotRound:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 29
+    └ Tỷ lệ NULL: 0.0%
+  DiscountNotRound:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 352
+    └ Tỷ lệ NULL: 0.0%
+  TotalOrderDiscountDetailNotRound:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 47
+    └ Tỷ lệ NULL: 0.0%
+  RefInfo:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1589
+    └ Tỷ lệ NULL: 46.2%
+  PrintCount:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 8
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 6846
+        1: 2906
+        2: 220
+        3: 20
+        4: 4
+  DiscountTotalSCT:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 9
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 9992
+        4825: 1
+        25175: 1
+        14685: 1
+        251748: 1
+  DiscountTotalSVC:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 402
+    └ Tỷ lệ NULL: 0.0%
+  DiscountTotalTax:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 506
+    └ Tỷ lệ NULL: 0.0%
+  DiscountTotalNetPrice:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 548
+    └ Tỷ lệ NULL: 0.0%
+  PrintReceipt:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 6
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        1: 8848
+        0: 1015
+        2: 122
+        3: 10
+        4: 4
+  Tip:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 4
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 9997
+        100000: 1
+        20000: 1
+        88000: 1
+  ProfileId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 819
+    └ Tỷ lệ NULL: 91.7%
+  Organization:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 4
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        vinpearl: 9015
+        melia-vinpearl: 979
+        hmstest: 4
+        DemoOrg: 2
+  OrganizationId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 4
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        : 9015
+        b'gen VP.E\\xb7\\x91\\xb0\\xda\\x17\\xa2\\x84A': 979
+        b'\\xc5]\\xe7\\x83{QQH\\xb3M\\xbc\\xebk\\xc0\\xc2\\x1a': 4
+        b'\\x08r\\xe4bm\\xd4\\x89N\\xaf,\\x8f\\xe0\\xe81\\x13I': 2
+  PosCode:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 482
+    └ Tỷ lệ NULL: 5.4%
+  PosName:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 15
+    └ Tỷ lệ NULL: 5.4%
+    └ Top giá trị phổ biến:
+        SUNMI-T2: 9235
+        samsung-SM-T225: 44
+        iMin Technology-I23D02: 36
+        samsung-SM-X210: 34
+        FEC-PP-9135WL00YY: 24
+  VinIdRedeemedPoint:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 7
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 9994
+        12700: 1
+        13000: 1
+        3000: 1
+        700: 1
+  VinIdRedeemedInvoice:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 6
+    └ Tỷ lệ NULL: 99.9%
+  VinIdAccumulatedInvoice:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 31
+    └ Tỷ lệ NULL: 99.7%
+  VinIdAccumulatedAmount:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 26
+    └ Tỷ lệ NULL: 0.0%
+  VinIdAccumulatedPoint:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 25
+    └ Tỷ lệ NULL: 0.0%
+  VinIdCardNumber:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 30
+    └ Tỷ lệ NULL: 99.7%
+  VinIdCardName:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 30
+    └ Tỷ lệ NULL: 99.7%
+  Vin3sUserId:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 21
+    └ Tỷ lệ NULL: 99.8%
+  Vin3sCardNumber:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 21
+    └ Tỷ lệ NULL: 99.8%
+  Vin3sFullName:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 21
+    └ Tỷ lệ NULL: 99.8%
+  QRNumber:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  QRUserName:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  QRPhone:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  Note:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 25
+    └ Tỷ lệ NULL: 99.3%
+  DeviceType:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 20.9%
+    └ Top giá trị phổ biến:
+        POS: 7432
+        TABLET: 480
+  Platform:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 20.9%
+    └ Top giá trị phổ biến:
+        Android: 7909
+        IOS: 3
+  ESignStatus:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 39.8%
+    └ Top giá trị phổ biến:
+        0.0: 6022
+        1.0: 1
+  Signer:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  SignTime:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 100.0%
+  VinClubAccumulatedPoint:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 11
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 9988
+        3: 3
+        5: 1
+        11: 1
+        8: 1
+  VinClubAccumulatedAmount:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 13
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0.0: 9988
+        5320.0: 1
+        2760.0: 1
+        10600.0: 1
+        2865.0: 1
+  VinClubRedeemedPoint:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 4
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 9997
+        184: 1
+        78: 1
+        295: 1
+  VinClubRedeemedAmount:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 4
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 9997
+        184000: 1
+        78000: 1
+        295000: 1
+  LoyaltyProvider:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 99.9%
+  PickupTimeStart:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  PickupTimeEnd:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  SendKotTime:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  CompletedTime:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  CompletedBy:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  ClosedTime:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  ClosedBy:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  PrepareTime:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+
+✅ BƯỚC 4: Lưu file mẫu dữ liệu
+✅ File mẫu 10.000 dòng được lưu tại: output/bytehouse-doc/vp_prod_pms_fnb/tmp/vp_prod_pms_fnb_Orders_sample.csv
+⚠️  File này sẽ được tự động xóa sau 24 giờ
+
+✅ HOÀN THÀNH PHÂN TÍCH BẢNG

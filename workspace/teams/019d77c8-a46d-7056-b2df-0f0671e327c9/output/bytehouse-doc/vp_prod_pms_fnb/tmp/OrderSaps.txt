@@ -1,0 +1,304 @@
+📊 Bắt đầu phân tích bảng: vp_prod_pms_fnb.OrderSaps
+======================================================================
+
+✅ BƯỚC 1: Lấy cấu trúc bảng
+Tên trường                     Kiểu dữ liệu        
+--------------------------------------------------
+Id                             FixedString(16)     
+IsDelete                       Int8                
+CreatedDate                    DateTime64(6)       
+CreatedBy                      FixedString(16)     
+ModifiedDate                   Nullable(DateTime64(6))
+ModifiedBy                     Nullable(FixedString(16))
+OrderItemId                    Nullable(FixedString(16))
+OrderItemType                  Nullable(Int32)     
+OrderId                        FixedString(16)     
+OrderDetailId                  FixedString(16)     
+FileName                       Nullable(String)    
+LocationCode                   Nullable(String)    
+Restaurant                     Nullable(String)    
+BusinessDate                   Nullable(String)    
+CheckNo                        Nullable(String)    
+ItemCode                       Nullable(String)    
+ItemName                       Nullable(String)    
+UOM                            Nullable(String)    
+Quantity                       Decimal(21, 3)      
+Currency                       Nullable(String)    
+NetAmount                      Decimal(21, 3)      
+SVCPercent                     Nullable(Decimal(21, 3))
+SpecVAT                        Nullable(Decimal(21, 3))
+VAT                            Nullable(Decimal(21, 3))
+DiscountTotal                  Nullable(Decimal(21, 3))
+DiscountItem                   Nullable(Decimal(21, 3))
+SVCTotal                       Decimal(21, 3)      
+SVCItemAfterDis                Decimal(21, 3)      
+SCTItemAfterDis                Decimal(21, 3)      
+VATItemAfterDis                Decimal(21, 3)      
+TotalAmount                    Decimal(21, 3)      
+CheckTotal                     Decimal(21, 3)      
+NumGuests                      Int32               
+OpenDate                       Nullable(String)    
+OpenDateQuery                  Nullable(DateTime64(6))
+TransactionDateQuery           Nullable(DateTime64(6))
+BusinessDateQuery              Nullable(DateTime64(6))
+PropertyId                     FixedString(16)     
+OutletId                       FixedString(16)     
+Organization                   Nullable(String)    
+OrganizationId                 Nullable(FixedString(16))
+UomName                        Nullable(String)    
+UomCode                        Nullable(String)    
+UomIsAllowedDecimal            Int8                
+UomNumberOfDecimalPlaces       Int32               
+Nature                         Nullable(Int32)     
+NetPrice                       Decimal(21, 3)      
+CondimentCode                  Nullable(String)    
+CondimentName                  Nullable(String)    
+
+✅ BƯỚC 2: Lấy mẫu 10.000 bản ghi
+✅ Đã tải 10000 dòng vào file tạm
+📊 Số cột: 49 (đã xử lý Time(3) columns)
+
+✅ BƯỚC 3: Phân tích dữ liệu mẫu
+
+📈 Thống kê tổng quan:
+  - Tổng số cột: 49
+  - Tổng số dòng mẫu: 10000
+  - Tỷ lệ NULL trung bình: 18.42%
+
+🔍 Phân tích từng cột:
+  Id:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 10000
+    └ Tỷ lệ NULL: 0.0%
+  IsDelete:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 10000
+  CreatedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 9990
+    └ Tỷ lệ NULL: 0.0%
+  CreatedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1379
+    └ Tỷ lệ NULL: 0.0%
+  ModifiedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 100.0%
+  ModifiedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 100.0%
+  OrderItemId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 10000
+    └ Tỷ lệ NULL: 0.0%
+  OrderItemType:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        1: 10000
+  OrderId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 9988
+    └ Tỷ lệ NULL: 0.0%
+  OrderDetailId:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  FileName:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  LocationCode:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 74
+    └ Tỷ lệ NULL: 0.0%
+  Restaurant:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 69
+    └ Tỷ lệ NULL: 0.0%
+  BusinessDate:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1708
+    └ Tỷ lệ NULL: 0.0%
+  CheckNo:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 9955
+    └ Tỷ lệ NULL: 0.0%
+  ItemCode:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 2962
+    └ Tỷ lệ NULL: 0.0%
+  ItemName:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 3189
+    └ Tỷ lệ NULL: 0.0%
+  UOM:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 39
+    └ Tỷ lệ NULL: 2.6%
+  Quantity:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 125
+    └ Tỷ lệ NULL: 0.0%
+  Currency:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        VND: 10000
+  NetAmount:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 1051
+    └ Tỷ lệ NULL: 0.0%
+  SVCPercent:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 3
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0.0: 5443
+        0.05: 4541
+        0.1: 16
+  SpecVAT:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0.0: 9977
+        0.3: 23
+  VAT:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 8
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0.08: 7753
+        0.1: 1948
+        0.0: 192
+        0.07: 86
+        0.16: 11
+  DiscountTotal:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 393
+    └ Tỷ lệ NULL: 0.0%
+  DiscountItem:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 351
+    └ Tỷ lệ NULL: 0.0%
+  SVCTotal:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 2287
+    └ Tỷ lệ NULL: 0.0%
+  SVCItemAfterDis:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 1186
+    └ Tỷ lệ NULL: 0.0%
+  SCTItemAfterDis:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 19
+    └ Tỷ lệ NULL: 0.0%
+  VATItemAfterDis:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 1562
+    └ Tỷ lệ NULL: 0.0%
+  TotalAmount:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 1594
+    └ Tỷ lệ NULL: 0.0%
+  CheckTotal:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 1570
+    └ Tỷ lệ NULL: 0.0%
+  NumGuests:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 145
+    └ Tỷ lệ NULL: 0.0%
+  OpenDate:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1708
+    └ Tỷ lệ NULL: 0.0%
+  OpenDateQuery:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 9988
+    └ Tỷ lệ NULL: 0.0%
+  TransactionDateQuery:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 10000
+    └ Tỷ lệ NULL: 0.0%
+  BusinessDateQuery:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1708
+    └ Tỷ lệ NULL: 0.0%
+  PropertyId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 75
+    └ Tỷ lệ NULL: 0.0%
+  OutletId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 447
+    └ Tỷ lệ NULL: 0.0%
+  Organization:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 5
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        vinpearl: 8725
+        melia-vinpearl: 1255
+        DemoOrg: 12
+        hmstest: 4
+        vingroup: 4
+  OrganizationId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 4
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        : 8729
+        b'gen VP.E\\xb7\\x91\\xb0\\xda\\x17\\xa2\\x84A': 1255
+        b'\\x08r\\xe4bm\\xd4\\x89N\\xaf,\\x8f\\xe0\\xe81\\x13I': 12
+        b'\\xc5]\\xe7\\x83{QQH\\xb3M\\xbc\\xebk\\xc0\\xc2\\x1a': 4
+  UomName:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  UomCode:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  UomIsAllowedDecimal:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 10000
+  UomNumberOfDecimalPlaces:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 10000
+  Nature:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  NetPrice:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 697
+    └ Tỷ lệ NULL: 0.0%
+  CondimentCode:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  CondimentName:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+
+✅ BƯỚC 4: Lưu file mẫu dữ liệu
+✅ File mẫu 10.000 dòng được lưu tại: output/bytehouse-doc/vp_prod_pms_fnb/tmp/vp_prod_pms_fnb_OrderSaps_sample.csv
+⚠️  File này sẽ được tự động xóa sau 24 giờ
+
+✅ HOÀN THÀNH PHÂN TÍCH BẢNG

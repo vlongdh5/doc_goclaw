@@ -1,0 +1,95 @@
+# ER Diagram: vp_prod_ops_front_office
+
+## 📊 Tổng Quan
+
+| Thuộc tính | Giá trị |
+|------------|---------|
+| Database | vp_prod_ops_front_office |
+| Số bảng | 24 |
+| Số quan hệ | 0 |
+| Ngày tạo | 2026-04-11 |
+
+## 🔗 Danh Sách Quan Hệ
+
+| # | From | To | Type | Confidence |
+|---|------|----|------|------------|
+
+
+## 📈 ER Diagram
+
+```mermaid
+erDiagram
+
+    VP_PROD_OPS_FRONT_OFFICE_RESERVATION {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_RESERVATION_PACKAGE_UPDATE_LOG {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_HISTORYANDFORECASTREPORTDATA {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_PMSPROFILE {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_RESERVATIONALERT {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_FLASHMANAGERREPORTDATA {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_RESERVATIONORIGIN {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_ROOMASSIGNMENT {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_RESERVATIONROOMRATE {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_STAYINGSNAPSHOT {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_STAYING {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_CANCELLATION {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_SPECIALREQUEST {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_RESERVATIONSNAPSHOT {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_CANCELLATIONCONFIG {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_BLOCKREASONCONFIG {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_ROOM {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_RESERVATIONPAYMENT {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_NAFLASHMANAGER {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_PURPOSEOFSTAY {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_CHECKIN {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_ALERTCONFIG {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_PAYMENTMETHODCONFIG {
+    }
+
+    VP_PROD_OPS_FRONT_OFFICE_MOVEROOMREASON {
+    }
+
+```

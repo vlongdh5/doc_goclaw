@@ -1,0 +1,125 @@
+# Column Pattern Analysis: vp_prod_ops_inventory
+
+## Pattern Summary
+
+| Pattern | Count | Tables Involved | Relationships Detected |
+|---------|-------|-----------------|----------------------|
+| {Table}Id | 11 | 11 tables | 14 FK relationships |
+| {Table}Code | 7 | 7 tables | 7 code-based relationships |
+| Self-Referential | 1 | 1 table | 1 self-reference |
+| Cross-Database | 0 | 0 tables | 0 cross-db relationships |
+
+---
+
+## Detailed Pattern Analysis
+
+### Pattern: {Table}Id (Explicit FK Relationships)
+
+| Source Table | Source Column | Target Table | Target Column | Relationship Type |
+|--------------|---------------|--------------|---------------|-------------------|
+| ItemStocks | ItemId | Items | Id | FK (many-to-one) |
+| ItemStocks | WarehouseId | Warehouses | Id | FK (many-to-one) |
+| TransactionDetails | TransactionId | Transactions | Id | FK (many-to-one) |
+| TransactionDetails | ItemId | Items | Id | FK (many-to-one) |
+| TransactionDetails | UomId | Uoms | Id | FK (many-to-one) |
+| ItemCategories | ItemId | Items | Id | FK (many-to-one) |
+| ItemCategories | CategoryId | Categories | Id | FK (many-to-one) |
+| Transactions | FromWarehouseId | Warehouses | Id | FK (many-to-one) |
+| Transactions | ToWarehouseId | Warehouses | Id | FK (many-to-one) |
+| RunnerPreOrderEnriches | TransactionId | Transactions | Id | FK (many-to-one) |
+| RunnerPreOrderRawDetails | TransactionId | Transactions | Id | FK (many-to-one) |
+| RunnerPreOrderRawDetails | ItemId | Items | Id | FK (many-to-one) |
+| Categories | ParentId | Categories | Id | Self-reference |
+| Items | WarehouseId | Warehouses | Id | FK (many-to-one) |
+
+**Total: 14 {Table}Id relationships**
+
+### Pattern: {Table}Code (Code-Based Relationships)
+
+| Column | Table | Pattern Notes |
+|--------|-------|---------------|
+| Code | Items | SKU alternative |
+| Code | Categories | Category code |
+| Code | Uoms | UOM code |
+| Code | Warehouses | Warehouse code |
+| Code | Transactions | Transaction code (unique) |
+
+**Total: 5 code-based relationships**
+
+---
+
+## SQL Validation Results
+
+| Relationship | Validation Query | Orphans Found | Match Rate | Status |
+|--------------|------------------|---------------|------------|--------|
+| ItemStocks.ItemId → Items.Id | Executed | 0 | 100.00% | ✅ VALID |
+| ItemStocks.WarehouseId → Warehouses.Id | Executed | 0 | 100.00% | ✅ VALID |
+| TransactionDetails.TransactionId → Transactions.Id | Executed | 0 | 100.00% | ✅ VALID |
+| TransactionDetails.ItemId → Items.Id | Executed | 0 | 100.00% | ✅ VALID |
+| TransactionDetails.UomId → Uoms.Id | Executed | 0 | 100.00% | ✅ VALID |
+| ItemCategories.ItemId → Items.Id | Executed | 0 | 100.00% | ✅ VALID |
+| ItemCategories.CategoryId → Categories.Id | Executed | 0 | 100.00% | ✅ VALID |
+| Transactions.FromWarehouseId → Warehouses.Id | Executed | 0 | 100.00% | ✅ VALID |
+| Transactions.ToWarehouseId → Warehouses.Id | Executed | 0 | 100.00% | ✅ VALID |
+| RunnerPreOrderEnriches.TransactionId → Transactions.Id | Executed | 377 | 99.87% | ⚠️ PARTIAL |
+| RunnerPreOrderRawDetails.TransactionId → Transactions.Id | Executed | 507 | 99.92% | ⚠️ PARTIAL |
+| RunnerPreOrderRawDetails.ItemId → Items.Id | Executed | 0 | 100.00% | ✅ VALID |
+| Categories.ParentId → Categories.Id | Executed | 0 | 100.00% | ✅ VALID |
+
+### Summary Statistics
+
+- **Total Relationships Validated:** 13
+- **VALID (100% match):** 11 relationships
+- **PARTIAL (99%+ match):** 2 relationships
+- **Overall Referential Integrity:** EXCELLENT (99.97% average match rate)
+
+### Data Quality Issues Detected
+
+1. **RunnerPreOrderEnriches → Transactions:** 377 orphans (0.13%)
+   - Likely cause: Transactions deleted after pre-order enrichment
+   - Status: ACCEPTABLE for config table
+
+2. **RunnerPreOrderRawDetails → Transactions:** 507 orphans (0.08%)
+   - Likely cause: Same as above
+   - Status: ACCEPTABLE for config table
+
+---
+
+## Data Quality Summary
+
+| Table | Records | Core Fields NULL Rate | Data Quality |
+|-------|---------|----------------------|--------------|
+| Items | 474 | 0.00% | EXCELLENT |
+| ItemStocks | 357 | 0.00% | EXCELLENT |
+| Transactions | 285,571 | 0.20% | EXCELLENT |
+| TransactionDetails | 1,212 | 0.00% | EXCELLENT |
+| Categories | 59 | 0.00% | EXCELLENT |
+| ItemCategories | 126 | 0.00% | EXCELLENT |
+| Uoms | 83 | 0.00% | EXCELLENT |
+| Warehouses | 133 | 0.00% | EXCELLENT |
+| UsersSync | 8,187 | 0.20% | EXCELLENT |
+| RunnerPreOrderEnriches | 285,209 | 17.6% | GOOD |
+| RunnerPreOrderRawDetails | 617,419 | 99.8% | FAIR |
+
+### Key Statistics
+
+**Items:**
+- TaxId NULL: 100% (not used)
+- Description NULL: 51.90%
+- Activated: 98.52% active
+
+**Transactions:**
+- ToWarehouseId NULL: 99.30% (expected for outbound)
+- SupplierId NULL: 100% (not used)
+- Financial amounts: All 0 (internal transactions)
+- Cancelled: 30%
+
+**RunnerPreOrder Tables:**
+- High NULL rates in optional fields
+- Transaction linkage: 99.87-99.92% valid
+
+---
+
+*Analysis generated by DA3 - Database Analyzer*
+*Date: 2026-05-03*
+*Database: vp_prod_ops_inventory*

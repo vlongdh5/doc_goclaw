@@ -1,0 +1,235 @@
+📊 Bắt đầu phân tích bảng: vp_prod_pms_fnb.ProductOptions
+======================================================================
+
+✅ BƯỚC 1: Lấy cấu trúc bảng
+Tên trường                     Kiểu dữ liệu        
+--------------------------------------------------
+Id                             FixedString(16)     
+IsDelete                       Int8                
+CreatedDate                    DateTime64(6)       
+CreatedBy                      FixedString(16)     
+ModifiedDate                   Nullable(DateTime64(6))
+ModifiedBy                     Nullable(FixedString(16))
+Name                           Nullable(String)    
+Description                    Nullable(String)    
+IsRequired                     Int8                
+TotalPrice                     Nullable(Decimal(21, 3))
+Price                          Nullable(Decimal(21, 3))
+Tax                            Nullable(Decimal(21, 3))
+SVC                            Nullable(Decimal(21, 3))
+SCT                            Nullable(Decimal(21, 3))
+Type                           Int32               
+HasChild                       Int8                
+HasProduct                     Int8                
+LevelTree                      Nullable(String)    
+LevelRoot                      Nullable(String)    
+RootId                         Nullable(FixedString(16))
+Order                          Nullable(Int32)     
+Level                          Nullable(Int32)     
+ParentId                       Nullable(FixedString(16))
+Code                           Nullable(String)    
+MinSelection                   Nullable(Int8)      
+MaxSelection                   Nullable(Int8)      
+IsActive                       Int8                
+PropertyId                     Nullable(FixedString(16))
+AppliedProductsCount           Int32               
+Organization                   Nullable(String)    
+OrganizationId                 Nullable(FixedString(16))
+
+✅ BƯỚC 2: Lấy mẫu 10.000 bản ghi
+✅ Đã tải 6082 dòng vào file tạm
+📊 Số cột: 31 (đã xử lý Time(3) columns)
+
+✅ BƯỚC 3: Phân tích dữ liệu mẫu
+
+📈 Thống kê tổng quan:
+  - Tổng số cột: 31
+  - Tổng số dòng mẫu: 6082
+  - Tỷ lệ NULL trung bình: 22.72%
+
+🔍 Phân tích từng cột:
+  Id:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 6082
+    └ Tỷ lệ NULL: 0.0%
+  IsDelete:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 5826
+        1: 256
+  CreatedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 6053
+    └ Tỷ lệ NULL: 0.0%
+  CreatedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 81
+    └ Tỷ lệ NULL: 0.0%
+  ModifiedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1368
+    └ Tỷ lệ NULL: 77.0%
+  ModifiedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 90
+    └ Tỷ lệ NULL: 77.0%
+  Name:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 895
+    └ Tỷ lệ NULL: 0.5%
+  Description:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  IsRequired:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 6082
+  TotalPrice:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 6082
+  Price:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 6082
+  Tax:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 6082
+  SVC:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 6082
+  SCT:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 6082
+  Type:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 6082
+  HasChild:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 5977
+        1: 105
+  HasProduct:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 5639
+        1: 443
+  LevelTree:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 37
+    └ Tỷ lệ NULL: 89.3%
+  LevelRoot:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 89.7%
+    └ Top giá trị phổ biến:
+        1.0: 627
+  RootId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 186
+    └ Tỷ lệ NULL: 89.7%
+  Order:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 31
+    └ Tỷ lệ NULL: 0.0%
+  Level:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 3
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 5432
+        2: 441
+        1: 209
+  ParentId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 888
+    └ Tỷ lệ NULL: 19.7%
+  Code:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 917
+    └ Tỷ lệ NULL: 0.0%
+  MinSelection:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 8
+    └ Tỷ lệ NULL: 80.8%
+    └ Top giá trị phổ biến:
+        0.0: 669
+        1.0: 481
+        6.0: 4
+        5.0: 4
+        4.0: 3
+  MaxSelection:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 14
+    └ Tỷ lệ NULL: 80.8%
+    └ Top giá trị phổ biến:
+        1.0: 784
+        0.0: 156
+        2.0: 74
+        3.0: 63
+        5.0: 45
+  IsActive:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        1: 5540
+        0: 542
+  PropertyId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 75
+    └ Tỷ lệ NULL: 0.0%
+  AppliedProductsCount:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 45
+    └ Tỷ lệ NULL: 0.0%
+  Organization:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 5
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        vinpearl: 4513
+        melia-vinpearl: 1228
+        hmstest: 198
+        HMSTest: 118
+        DemoOrg: 25
+  OrganizationId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 4
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        : 4513
+        b'gen VP.E\\xb7\\x91\\xb0\\xda\\x17\\xa2\\x84A': 1228
+        b'\\xc5]\\xe7\\x83{QQH\\xb3M\\xbc\\xebk\\xc0\\xc2\\x1a': 316
+        b'\\x08r\\xe4bm\\xd4\\x89N\\xaf,\\x8f\\xe0\\xe81\\x13I': 25
+
+✅ BƯỚC 4: Lưu file mẫu dữ liệu
+✅ File mẫu 10.000 dòng được lưu tại: output/bytehouse-doc/vp_prod_pms_fnb/tmp/vp_prod_pms_fnb_ProductOptions_sample.csv
+⚠️  File này sẽ được tự động xóa sau 24 giờ
+
+✅ HOÀN THÀNH PHÂN TÍCH BẢNG

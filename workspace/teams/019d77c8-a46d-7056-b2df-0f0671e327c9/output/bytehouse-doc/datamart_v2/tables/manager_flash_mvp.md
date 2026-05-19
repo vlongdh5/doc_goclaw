@@ -1,0 +1,105 @@
+# Table: manager_flash_mvp
+
+## DDL
+
+```sql
+CREATE TABLE datamart_v2.manager_flash_mvp UUID '6ff8a2f3-11da-4a94-a6e9-b2fc0bc264c4'
+(
+    `date` Date,
+    `property_id` String,
+    `organization_id` String,
+    `total_rooms_in_hotel` Int64,
+    `rooms_occupied` Int64,
+    `total_room_in_hotel_minus_ooo_rooms` Int64,
+    `available_rooms` Int64,
+    `available_rooms_minus_ooo_rooms` Int64,
+    `complimentary_rooms` Int64,
+    `house_use_rooms` Int64,
+    `rooms_occupied_minus_comp_and_house_use` Int64,
+    `rooms_occupied_minus_house_use` Int64,
+    `rooms_occupied_minus_comp` Int64,
+    `out_of_order_rooms` Int64,
+    `out_of_service_rooms` Int64,
+    `inhouse_adult` Int64,
+    `inhouse_child` Int64,
+    `total_inhouse_persons` Int64,
+    `invidual_persons_inhouse` Int64,
+    `block_persons_inhouse` UInt8,
+    `member_persons_inhouse` Int64,
+    `vip_persons_inhouse` Int64,
+    `invidual_rooms_inhouse` UInt8,
+    `individual_rooms_inhouse` Int64,
+    `block_rooms_inhouse` UInt8,
+    `company_rooms_inhouse` Int64,
+    `travel_agent_rooms_inhouse` Int64,
+    `percentage_rooms_occupied` UInt8,
+    `percentage_rooms_occupied_minus_comp_and_house` UInt8,
+    `percentage_rooms_occupied_minus_comp_and_house_and_ooo` UInt8,
+    `percentage_rooms_occupied_minus_comp` UInt8,
+    `percentage_rooms_occupied_minus_house` UInt8,
+    `percentage_rooms_occupied_minus_comp_and_ooo` UInt8,
+    `percentage_rooms_occupied_minus_house_and_ooo` UInt8,
+    `percentage_rooms_occupied_minus_ooo` UInt8,
+    `arrival_rooms` Int64,
+    `arrival_persons` UInt64,
+    `depature_rooms` Int64,
+    `depature_persons` Int64,
+    `individual_depature_rooms` Int64,
+    `individual_depature_persons` Int64,
+    `individual_member_depature_rooms` Int64,
+    `individual_member_depature_persons` Int64,
+    `member_departure_rooms` Int64,
+    `member_departure_persons` Int64,
+    `no_show_rooms` Int64,
+    `no_show_persons` Int64,
+    `cancelled_reservations_for_today` Int64,
+    `reservations_made_today` Int64,
+    `reservations_cancellations_made_today` Int64,
+    `clean_rooms` Int64,
+    `dirty_rooms` Int64,
+    `arrival_room_for_tomorrow` Int64,
+    `arrival_persons_for_tomorrow` Int64,
+    `depature_room_for_tomorrow` Int64,
+    `depature_persons_for_tomorrow` Int64,
+    `room_revenue` Decimal(38, 2),
+    `food_and_beverage_revenue` Decimal(38, 2),
+    `other_revenue` Decimal(38, 2),
+    `total_revenue` Decimal(38, 2),
+    `block_revenue` UInt8,
+    `block_room_revenue` UInt8,
+    `individual_revenue` Decimal(38, 4),
+    `individual_room_revenue` Decimal(38, 4),
+    `member_revenue` Decimal(38, 4),
+    `member_room_revenue` Decimal(38, 4),
+    `total_revenue_per_person` UInt8,
+    `payment` Decimal(38, 4),
+    `adr` UInt8,
+    `adr_minus_comp` UInt8,
+    `adr_minus_house` UInt8,
+    `adr_minus_comp_and_house` UInt8,
+    `average_person_rate` UInt8,
+    `average_person_per_block_rooms` UInt8,
+    `averge_revenue_per_block_rooms` UInt8,
+    `average_room_revenue_per_block_room` UInt8,
+    `stay_adult` Int64,
+    `stay_child` Int64,
+    `stay_infant` Int64,
+    `actual_arrival_adult` Int64,
+    `actual_arrival_child` Int64,
+    `actual_arrival_infant` Int64,
+    `actual_arrival_room` Int64,
+    `day_use_room` Int64,
+    `day_use_person` Int64,
+    `Id` String
+)
+ENGINE = CnchMergeTree
+ORDER BY tuple()
+SETTINGS cnch_vw_write = 'vw-3000550035-vinhms', storage_policy = 'cnch_default_hdfs', index_granularity = 8192
+```
+
+## Metadata
+
+- **Engine:** CnchMergeTree
+- **Columns:** 86
+- **Created:** 1970-01-01 00:00:00
+- **Extracted:** 2026-04-19 13:04:20

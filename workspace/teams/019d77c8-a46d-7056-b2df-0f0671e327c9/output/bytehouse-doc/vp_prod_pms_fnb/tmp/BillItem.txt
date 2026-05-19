@@ -1,0 +1,11 @@
+📊 Bắt đầu phân tích bảng: vp_prod_pms_fnb.BillItem
+======================================================================
+
+✅ BƯỚC 1: Lấy cấu trúc bảng
+Tên trường                     Kiểu dữ liệu        
+--------------------------------------------------
+
+❌ Lỗi: Code: 60.
+DB::Exception: host = cnch-default-server-1: Table `3000550035.vp_prod_pms_fnb`.BillItem doesn't exist in 3000550035.vp_prod_pms_fnb, database engine type: Cnch SQLSTATE: 42P01. Stack trace:
+
+

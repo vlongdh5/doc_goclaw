@@ -1,0 +1,184 @@
+# Tài Liệu Kỹ Thuật: vp_prod_aux_task_laundry.task_item
+
+## 📋 Tổng Quan
+
+| Thuộc tính | Giá trị |
+|------------|---------|
+| **Database** | `vp_prod_aux_task_laundry` |
+| **Table** | `task_item` |
+| **Mục đích** | Lưu trữ danh mục items (đồ giặt, vật tư) dùng trong task laundry |
+| **Phân loại** | Core |
+
+---
+
+## 📊 Cấu Trúc Bảng Chi Tiết
+
+**Tổng số trường:** 17  
+**Tổng số bản ghi:** 3,960
+
+### Nhóm 1: Trường Khóa và Định Danh
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 1 | `id` | String | ❌ | **PK** - Định danh item | ❌ |
+| 2 | `code` | String | ❌ | Mã item | ❌ |
+| 3 | `name` | String | ❌ | Tên item | ❌ |
+
+### Nhóm 2: Thông Tin Nghiệp Vụ
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 4 | `description` | Nullable(String) | ✅ | Mô tả chi tiết | ❌ |
+| 5 | `order` | Nullable(Int32) | ✅ | Thứ tự hiển thị | ❌ |
+| 6 | `weight` | Float32 | ❌ | Cân nặng mặc định | ❌ |
+| 7 | `unit` | String | ✅ | Đơn vị tính (kg) | ❌ |
+
+### Nhóm 3: Thông Tin Tổ Chức
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 8 | `hotelId` | Nullable(String) | ❌ | FK - Hotel ID | ❌ |
+| 9 | `classType` | Nullable(String) | ✅ | Loại phân hạng | ❌ |
+| 10 | `organizationId` | Nullable(String) | ❌ | FK - Organization ID | ❌ |
+| 11 | `source` | Nullable(String) | ❌ | Nguồn gốc (internal, pms-configuration) | ❌ |
+
+### Nhóm 4: Trạng Thái
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 12 | `status` | Nullable(Int8) | ❌ | Status code (1: Active) | ❌ |
+
+### Nhóm 5: Audit Trail
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 13 | `createdAt` | Nullable(DateTime64(3)) | ❌ | Thời gian tạo | ❌ |
+| 14 | `updatedAt` | Nullable(DateTime64(3)) | ❌ | Thời gian cập nhật | ❌ |
+| 15 | `createdBy` | String | ❌ | User tạo | ❌ |
+| 16 | `updatedBy` | Nullable(String) | ✅ | User cập nhật | ❌ |
+| 17 | `isDeleted` | Nullable(Int8) | ❌ | Soft delete flag (0: Active) | ❌ |
+
+---
+
+## 📈 Phân Tích Nhanh
+
+### Số lượng bản ghi
+- **Tổng:** 3,960 bản ghi
+
+### Kiểm tra NULL các trường quan trọng
+
+| Trường | Số NULL | Tỷ lệ | Đánh giá |
+|--------|---------|-------|----------|
+| id | 0 | 0.00% | ✅ Tốt |
+| code | 0 | 0.00% | ✅ Tốt |
+| name | 0 | 0.00% | ✅ Tốt |
+| weight | 0 | 0.00% | ✅ Tốt |
+| description | 3,720 | 93.94% | ⚠️ Hầu hết không có mô tả |
+| unit | 3,052 | 77.07% | ⚠️ 77% không có unit |
+| order | 817 | 20.63% | ⚠️ 21% không có thứ tự |
+
+**Nhận xét:**
+- Các trường chính (id, code, name, weight) 100% đầy đủ
+- description 94% NULL - ít items có mô tả chi tiết
+- unit 77% NULL - có thể do mặc định là "kg"
+
+### Source distribution
+
+| Source | Count | Tỷ lệ |
+|--------|-------|-------|
+| internal | 3,903 | 98.56% |
+| pms-configuration | 57 | 1.44% |
+
+**Nhận xét:**
+- 98.6% items từ nguồn internal
+- Chỉ 1.4% từ pms-configuration
+
+### isDeleted distribution
+
+| Value | Count | Tỷ lệ |
+|-------|-------|-------|
+| 0 | 2,659 | 67.15% |
+| 1 | 1,301 | 32.85% |
+
+**Nhận xét:**
+- 67% items đang active
+- 33% đã soft delete
+
+### Top organizationId
+
+| OrganizationId | Count | Tỷ lệ |
+|----------------|-------|-------|
+| 00000001-0000-0000-0000-000000000000 | 2,380 | 60.10% |
+| 83e75dc5-517b-4851-b34d-bceb6bc0c21a | 917 | 23.16% |
+| 206e6567-5056-452e-b791-b0da17a28441 | 623 | 15.73% |
+
+**Nhận xét:**
+- 3 organizations chiếm 100% items
+- Organization chính (0x01) chiếm 60%
+
+---
+
+## 🛠️ Hướng Dẫn Query Mẫu
+
+### 1. Lấy danh sách items active
+
+```sql
+SELECT id, code, name, weight, unit
+FROM vp_prod_aux_task_laundry.task_item
+WHERE hotelId = {hotel_id}
+  AND isDeleted = 0
+ORDER BY name ASC;
+```
+
+### 2. Đếm items theo hotel
+
+```sql
+SELECT hotelId, count() as item_count
+FROM vp_prod_aux_task_laundry.task_item
+WHERE isDeleted = 0
+GROUP BY hotelId
+ORDER BY item_count DESC;
+```
+
+### 3. Tìm items không có unit
+
+```sql
+SELECT id, code, name, weight
+FROM vp_prod_aux_task_laundry.task_item
+WHERE unit IS NULL
+  AND isDeleted = 0;
+```
+
+### 4. Items theo source
+
+```sql
+SELECT source, count() as cnt, sumIf(1, isDeleted = 0) as active_count
+FROM vp_prod_aux_task_laundry.task_item
+GROUP BY source;
+```
+
+### 5. Top items theo số lượng tasks sử dụng
+
+```sql
+SELECT ti.id, ti.code, ti.name, count(t.id) as task_count
+FROM vp_prod_aux_task_laundry.task_item ti
+LEFT JOIN vp_prod_aux_task_laundry.task t ON ti.id = t.serviceId
+WHERE ti.isDeleted = 0
+GROUP BY ti.id, ti.code, ti.name
+ORDER BY task_count DESC
+LIMIT 20;
+```
+
+---
+
+## 📝 Lịch Sử Cập Nhật Tài Liệu
+
+| Ngày | Người cập nhật | Nội dung |
+|------|---------------|----------|
+| 2026-04-14 12:00:00 | DA2 | Rewrite theo db-doc v26 |
+
+---
+
+*Document generated by DA2 - Data Analysis Agent*  
+*Last updated: 2026-04-14*  
+*Data source: Bytehouse - vp_prod_aux_task_laundry.task_item*

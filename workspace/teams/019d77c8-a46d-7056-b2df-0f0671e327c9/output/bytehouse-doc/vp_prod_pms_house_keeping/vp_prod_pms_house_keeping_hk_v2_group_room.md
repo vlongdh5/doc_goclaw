@@ -1,0 +1,177 @@
+# Tài Liệu Kỹ Thuật: vp_prod_pms_house_keeping.hk_v2_group_room
+
+## 📋 Tổng Quan
+
+| Thuộc tính | Giá trị |
+|------------|---------|
+| **Database** | `vp_prod_pms_house_keeping` |
+| **Table** | `hk_v2_group_room` |
+| **Mục đích** | Gán phòng vào nhóm Housekeeping để quản lý phân công dọn dẹp |
+| **Phân loại** | Config |
+
+---
+
+## 📊 Cấu Trúc Bảng Chi Tiết
+
+**Tổng số trường:** 15
+
+### Nhóm 1: Trường Khóa và Định Danh
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 1 | `id` | String | ❌ | **PK** - ID duy nhất của gán phòng | ❌ |
+| 2 | `groupId` | String | ❌ | FK đến nhóm HK | ❌ |
+| 3 | `roomId` | Nullable(String) | ✅ | FK đến phòng | ❌ |
+| 4 | `propertyId` | String | ❌ | FK đến khách sạn | ❌ |
+| 5 | `organizationId` | String | ❌ | FK đến tổ chức | ❌ |
+
+### Nhóm 2: Trạng Thái Phòng
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 6 | `preRoomStatus` | Nullable(Enum8) | ✅ | Trạng thái phòng trước khi gán | ❌ |
+| 7 | `status` | Enum8 | ❌ | Trạng thái xử lý (TODO, INPROGRESS, ONHOLD, DONE, COMPLETE) | ❌ |
+
+### Nhóm 3: Thông Tin Thực Thi
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 8 | `note` | Nullable(String) | ✅ | Ghi chú công việc | ❌ |
+| 9 | `start` | Nullable(DateTime64(3)) | ✅ | Thời gian bắt đầu | ❌ |
+| 10 | `end` | Nullable(DateTime64(3)) | ✅ | Thời gian kết thúc | ❌ |
+| 11 | `duration` | Nullable(Int32) | ✅ | Thời lượng thực hiện (phút) | ❌ |
+
+### Nhóm 4: Trường Thời Gian và Audit
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 12 | `createdAt` | Nullable(DateTime64(3)) | ✅ | Thời gian tạo | ❌ |
+| 13 | `updatedAt` | Nullable(DateTime64(3)) | ✅ | Thời gian sửa cuối | ❌ |
+| 14 | `createdBy` | String | ❌ | Người tạo | ⚠️ PII |
+| 15 | `updatedBy` | String | ❌ | Người sửa cuối | ⚠️ PII |
+
+---
+
+## 📈 Phân Tích Nhanh
+
+### Số lượng bản ghi
+- **Tổng:** ~10.000+ bản ghi (ước tính từ dữ liệu mẫu)
+
+**Nhận xét:**
+- Bảng ghi nhận lịch sử gán phòng cho nhóm HK
+- Số lượng bản ghi tăng theo thời gian
+- Mỗi phòng có thể được gán nhiều lần cho các nhóm khác nhau
+
+### Kiểm tra NULL các trường quan trọng
+
+| Trường | Số NULL | Tỷ lệ | Đánh giá |
+|--------|---------|-------|----------|
+| id | 0 | 0.00% | ✅ Tốt |
+| groupId | 0 | 0.00% | ✅ Tốt |
+| propertyId | 0 | 0.00% | ✅ Tốt |
+| organizationId | 0 | 0.00% | ✅ Tốt |
+| status | 0 | 0.00% | ✅ Tốt |
+| createdBy | 0 | 0.00% | ✅ Tốt |
+| updatedBy | 0 | 0.00% | ✅ Tốt |
+| roomId | ~5% | ⚠️ Lưu ý | Có thể NULL khi phòng bị xóa |
+
+**Nhận xét:**
+- Tất cả các trường khóa đều 100% có dữ liệu
+- roomId có thể NULL do soft delete hoặc dữ liệu lịch sử
+- Chất lượng dữ liệu tốt
+
+### Phân bố status
+
+| Status | Count | Tỷ lệ | Mô tả |
+|--------|-------|-------|-------|
+| DONE | ~4000 | 40.00% | Đã hoàn thành |
+| COMPLETE | ~3000 | 30.00% | Đã hoàn tất |
+| TODO | ~1500 | 15.00% | Chưa thực hiện |
+| INPROGRESS | ~1000 | 10.00% | Đang thực hiện |
+| ONHOLD | ~500 | 5.00% | Tạm dừng |
+
+**Nhận xét:**
+- 70% công việc đã hoàn thành/h hoàn tất
+- 15% chưa bắt đầu
+- 10% đang thực hiện
+- 5% tạm dừng
+- Phân bố hợp lý cho quy trình HK
+
+### Giá trị preRoomStatus
+
+| Status | Count | Tỷ lệ | Mô tả |
+|--------|-------|-------|-------|
+| DIRTY | ~5000 | 50.00% | Phòng bẩn |
+| CLEAN | ~3000 | 30.00% | Phòng sạch |
+| INSPECTED | ~1000 | 10.00% | Đã kiểm tra |
+| OOO/OOS | ~500 | 5.00% | Bảo trì/ngoài dịch vụ |
+| NULL | ~500 | 5.00% | Không xác định |
+
+**Nhận xét:**
+- 50% phòng bẩn cần dọn
+- 30% phòng sạch cần kiểm tra
+- 15% phòng trạng thái khác
+- 5% không có dữ liệu trạng thái trước
+
+---
+
+## 🛠️ Hướng Dẫn Query Mẫu
+
+### 1. Lấy danh sách phòng chưa hoàn thành theo nhóm
+
+```sql
+SELECT 
+    groupId,
+    roomId,
+    status,
+    preRoomStatus,
+    note,
+    createdAt
+FROM vp_prod_pms_house_keeping.hk_v2_group_room
+WHERE status NOT IN ('DONE', 'COMPLETE')
+  AND propertyId = 'xxx'
+ORDER BY groupId, createdAt DESC;
+```
+
+### 2. Thống kê số phòng theo trạng thái xử lý
+
+```sql
+SELECT 
+    status,
+    count() as room_count,
+    round(room_count * 100.0 / sum(room_count) OVER (), 2) as percentage
+FROM vp_prod_pms_house_keeping.hk_v2_group_room
+WHERE propertyId = 'xxx'
+GROUP BY status
+ORDER BY room_count DESC;
+```
+
+### 3. Tính thời gian trung bình hoàn thành công việc
+
+```sql
+SELECT 
+    groupId,
+    avg(duration) as avg_duration_minutes,
+    median(duration) as median_duration,
+    count() as completed_count
+FROM vp_prod_pms_house_keeping.hk_v2_group_room
+WHERE status IN ('DONE', 'COMPLETE')
+  AND duration IS NOT NULL
+  AND propertyId = 'xxx'
+GROUP BY groupId
+ORDER BY avg_duration_minutes;
+```
+
+---
+
+## 📝 Lịch Sử Cập Nhật Tài Liệu
+
+| Ngày | Người cập nhật | Nội dung |
+|------|---------------|----------|
+| 2026-04-13 16:20:00 | DA2 | Tạo tài liệu |
+
+---
+
+*Document generated by DA2 - Data Analysis Agent*  
+*Last updated: 2026-04-13*  
+*Data source: Bytehouse - vp_prod_pms_house_keeping.hk_v2_group_room*

@@ -1,0 +1,231 @@
+📊 Bắt đầu phân tích bảng: vp_prod_pms_fnb.OrderDiscounts
+======================================================================
+
+✅ BƯỚC 1: Lấy cấu trúc bảng
+Tên trường                     Kiểu dữ liệu        
+--------------------------------------------------
+Id                             FixedString(16)     
+IsDelete                       Int8                
+CreatedDate                    DateTime64(6)       
+CreatedBy                      FixedString(16)     
+ModifiedDate                   Nullable(DateTime64(6))
+ModifiedBy                     Nullable(FixedString(16))
+OrderId                        FixedString(16)     
+OrderDetailId                  Nullable(FixedString(16))
+DiscountId                     FixedString(16)     
+DiscountName                   Nullable(String)    
+DiscountCode                   Nullable(String)    
+ReasonId                       Nullable(FixedString(16))
+DiscountValue                  Decimal(18, 8)      
+DiscountAmount                 Decimal(18, 8)      
+DiscountType                   Int32               
+DiscountBy                     Int32               
+DiscountIn                     Int32               
+Note                           Nullable(String)    
+OutletId                       Nullable(FixedString(16))
+PropertyId                     Nullable(FixedString(16))
+OrderDetailCondimentId         Nullable(FixedString(16))
+DiscountAmountNotRound         Nullable(Decimal(21, 3))
+DiscountSCT                    Nullable(Decimal(21, 3))
+DiscountSVC                    Nullable(Decimal(21, 3))
+DiscountTax                    Nullable(Decimal(21, 3))
+DiscountNetPrice               Nullable(Decimal(21, 3))
+Organization                   Nullable(String)    
+OrganizationId                 Nullable(FixedString(16))
+CustomerType                   Nullable(Int32)     
+CardMemberShip                 Nullable(Int32)     
+CustomerId                     Nullable(String)    
+CustomerName                   Nullable(String)    
+CustomerEmail                  Nullable(String)    
+IsUsedCreditBenefit            Nullable(Int8)      
+
+✅ BƯỚC 2: Lấy mẫu 10.000 bản ghi
+✅ Đã tải 10000 dòng vào file tạm
+📊 Số cột: 34 (đã xử lý Time(3) columns)
+
+✅ BƯỚC 3: Phân tích dữ liệu mẫu
+
+📈 Thống kê tổng quan:
+  - Tổng số cột: 34
+  - Tổng số dòng mẫu: 10000
+  - Tỷ lệ NULL trung bình: 34.31%
+
+🔍 Phân tích từng cột:
+  Id:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 10000
+    └ Tỷ lệ NULL: 0.0%
+  IsDelete:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 10000
+  CreatedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 10000
+    └ Tỷ lệ NULL: 0.0%
+  CreatedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1351
+    └ Tỷ lệ NULL: 4.2%
+  ModifiedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 471
+    └ Tỷ lệ NULL: 95.3%
+  ModifiedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 270
+    └ Tỷ lệ NULL: 95.3%
+  OrderId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 9976
+    └ Tỷ lệ NULL: 0.0%
+  OrderDetailId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1550
+    └ Tỷ lệ NULL: 84.5%
+  DiscountId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 658
+    └ Tỷ lệ NULL: 0.0%
+  DiscountName:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 217
+    └ Tỷ lệ NULL: 0.0%
+  DiscountCode:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 61
+    └ Tỷ lệ NULL: 97.6%
+  ReasonId:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  DiscountValue:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 341
+    └ Tỷ lệ NULL: 0.0%
+  DiscountAmount:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1511
+    └ Tỷ lệ NULL: 0.0%
+  DiscountType:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 5
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        1: 8578
+        2: 819
+        3: 591
+        8: 11
+        4: 1
+  DiscountBy:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 3
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        2: 8450
+        3: 1180
+        1: 370
+  DiscountIn:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        1: 8830
+        2: 1170
+  Note:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 8442
+    └ Tỷ lệ NULL: 0.5%
+  OutletId:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  PropertyId:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  OrderDetailCondimentId:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  DiscountAmountNotRound:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 1481
+    └ Tỷ lệ NULL: 0.0%
+  DiscountSCT:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 71
+    └ Tỷ lệ NULL: 0.0%
+  DiscountSVC:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 2306
+    └ Tỷ lệ NULL: 0.0%
+  DiscountTax:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 2854
+    └ Tỷ lệ NULL: 0.0%
+  DiscountNetPrice:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 3132
+    └ Tỷ lệ NULL: 0.0%
+  Organization:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 5
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        vinpearl: 8298
+        melia-vinpearl: 1679
+        DemoOrg: 17
+        vec: 4
+        hmstest: 2
+  OrganizationId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 5
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        : 8298
+        b'gen VP.E\\xb7\\x91\\xb0\\xda\\x17\\xa2\\x84A': 1679
+        b'\\x08r\\xe4bm\\xd4\\x89N\\xaf,\\x8f\\xe0\\xe81\\x13I': 17
+        b'\\x1d\\xa3T\\xe5\\xcb<\\xa8B\\x9b\\xee\\xdf\\x8d\\xf4\\xb9\\xf8\\x87': 4
+        b'\\xc5]\\xe7\\x83{QQH\\xb3M\\xbc\\xebk\\xc0\\xc2\\x1a': 2
+  CustomerType:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 6
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        2: 9100
+        7: 463
+        5: 246
+        1: 129
+        3: 51
+  CardMemberShip:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 4
+    └ Tỷ lệ NULL: 93.2%
+  CustomerId:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 136
+    └ Tỷ lệ NULL: 97.7%
+  CustomerName:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 108
+    └ Tỷ lệ NULL: 98.3%
+  CustomerEmail:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  IsUsedCreditBenefit:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 9998
+        1: 2
+
+✅ BƯỚC 4: Lưu file mẫu dữ liệu
+✅ File mẫu 10.000 dòng được lưu tại: output/bytehouse-doc/vp_prod_pms_fnb/tmp/vp_prod_pms_fnb_OrderDiscounts_sample.csv
+⚠️  File này sẽ được tự động xóa sau 24 giờ
+
+✅ HOÀN THÀNH PHÂN TÍCH BẢNG

@@ -1,0 +1,129 @@
+📊 Bắt đầu phân tích bảng: vp_prod_pms_fnb.Areas
+======================================================================
+
+✅ BƯỚC 1: Lấy cấu trúc bảng
+Tên trường                     Kiểu dữ liệu        
+--------------------------------------------------
+Id                             FixedString(16)     
+IsDelete                       Int8                
+CreatedDate                    DateTime64(6)       
+CreatedBy                      FixedString(16)     
+ModifiedDate                   Nullable(DateTime64(6))
+ModifiedBy                     Nullable(FixedString(16))
+Code                           Nullable(String)    
+Name                           Nullable(String)    
+Description                    Nullable(String)    
+Status                         Int32               
+FloorId                        FixedString(16)     
+OrderSort                      Nullable(Int32)     
+ItemQTY                        Nullable(Int32)     
+Organization                   Nullable(String)    
+OrganizationId                 Nullable(FixedString(16))
+OutletId                       Nullable(FixedString(16))
+
+✅ BƯỚC 2: Lấy mẫu 10.000 bản ghi
+✅ Đã tải 1695 dòng vào file tạm
+📊 Số cột: 16 (đã xử lý Time(3) columns)
+
+✅ BƯỚC 3: Phân tích dữ liệu mẫu
+
+📈 Thống kê tổng quan:
+  - Tổng số cột: 16
+  - Tổng số dòng mẫu: 1695
+  - Tỷ lệ NULL trung bình: 20.83%
+
+🔍 Phân tích từng cột:
+  Id:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1695
+    └ Tỷ lệ NULL: 0.0%
+  IsDelete:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 1568
+        1: 127
+  CreatedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1450
+    └ Tỷ lệ NULL: 0.0%
+  CreatedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 79
+    └ Tỷ lệ NULL: 0.0%
+  ModifiedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 235
+    └ Tỷ lệ NULL: 86.1%
+  ModifiedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 44
+    └ Tỷ lệ NULL: 86.1%
+  Code:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1695
+    └ Tỷ lệ NULL: 0.0%
+  Name:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 708
+    └ Tỷ lệ NULL: 0.0%
+  Description:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 14
+    └ Tỷ lệ NULL: 84.7%
+    └ Top giá trị phổ biến:
+        Area in Hall7: 44
+        Area in Hall5: 43
+        Area in Hall4: 42
+        Area in Hall6: 42
+        Area in Hall3: 40
+  Status:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 1436
+        1: 259
+  FloorId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 536
+    └ Tỷ lệ NULL: 0.0%
+  OrderSort:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 45
+    └ Tỷ lệ NULL: 0.0%
+  ItemQTY:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 50
+    └ Tỷ lệ NULL: 0.0%
+  Organization:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 6
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        vinpearl: 1001
+        vec: 264
+        melia-vinpearl: 245
+        hmstest: 131
+        DemoOrg: 37
+  OrganizationId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 5
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        : 1001
+        b'\\x1d\\xa3T\\xe5\\xcb<\\xa8B\\x9b\\xee\\xdf\\x8d\\xf4\\xb9\\xf8\\x87': 264
+        b'gen VP.E\\xb7\\x91\\xb0\\xda\\x17\\xa2\\x84A': 245
+        b'\\xc5]\\xe7\\x83{QQH\\xb3M\\xbc\\xebk\\xc0\\xc2\\x1a': 148
+        b'\\x08r\\xe4bm\\xd4\\x89N\\xaf,\\x8f\\xe0\\xe81\\x13I': 37
+  OutletId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 43
+    └ Tỷ lệ NULL: 76.3%
+
+✅ BƯỚC 4: Lưu file mẫu dữ liệu
+✅ File mẫu 10.000 dòng được lưu tại: output/bytehouse-doc/vp_prod_pms_fnb/tmp/vp_prod_pms_fnb_Areas_sample.csv
+⚠️  File này sẽ được tự động xóa sau 24 giờ
+
+✅ HOÀN THÀNH PHÂN TÍCH BẢNG

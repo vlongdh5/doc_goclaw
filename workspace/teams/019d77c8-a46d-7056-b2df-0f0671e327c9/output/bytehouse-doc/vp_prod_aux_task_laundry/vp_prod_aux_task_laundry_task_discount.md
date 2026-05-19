@@ -1,0 +1,190 @@
+# Tài Liệu Kỹ Thuật: vp_prod_aux_task_laundry.task_discount
+
+## 📋 Tổng Quan
+
+| Thuộc tính | Giá trị |
+|------------|---------|
+| **Database** | `vp_prod_aux_task_laundry` |
+| **Table** | `task_discount` |
+| **Mục đích** | Lưu trữ chính sách discount cho laundry services |
+| **Phân loại** | Secondary |
+
+---
+
+## 📊 Cấu Trúc Bảng Chi Tiết
+
+**Tổng số trường:** 16  
+**Tổng số bản ghi:** 352
+
+### Nhóm 1: Trường Khóa và Định Danh
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 1 | `id` | String | ❌ | **PK** - Định danh discount | ❌ |
+| 2 | `code` | String | ❌ | Mã discount | ❌ |
+| 3 | `name` | String | ❌ | Tên discount | ❌ |
+
+### Nhóm 2: Thông Tin Tài Chính
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 4 | `percent` | Int32 | ❌ | Phần trăm discount | ❌ |
+| 5 | `price` | Nullable(Float64) | ✅ | Số tiền discount cố định | ❌ |
+
+### Nhóm 3: Thông Tin Nghiệp Vụ
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 6 | `description` | Nullable(String) | ✅ | Mô tả chi tiết | ❌ |
+| 7 | `expiredAt` | Nullable(DateTime64(3)) | ✅ | Ngày hết hạn | ❌ |
+
+### Nhóm 4: Thông Tin Tổ Chức
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 8 | `hotelId` | Nullable(String) | ❌ | FK - Hotel ID | ❌ |
+| 9 | `classType` | Nullable(String) | ✅ | Loại phân hạng | ❌ |
+| 10 | `organizationId` | Nullable(String) | ❌ | FK - Organization ID | ❌ |
+
+### Nhóm 5: Trạng Thái
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 11 | `status` | Nullable(Int8) | ❌ | Status code (1: Active) | ❌ |
+
+### Nhóm 6: Audit Trail
+
+| # | Trường | Kiểu Dữ Liệu | Null | Mô Tả | Nhạy Cảm |
+|---|--------|-------------|------|-------|----------|
+| 12 | `createdAt` | Nullable(DateTime64(3)) | ❌ | Thời gian tạo | ❌ |
+| 13 | `updatedAt` | Nullable(DateTime64(3)) | ❌ | Thời gian cập nhật | ❌ |
+| 14 | `createdBy` | String | ❌ | User tạo | ❌ |
+| 15 | `updatedBy` | Nullable(String) | ✅ | User cập nhật | ❌ |
+| 16 | `isDeleted` | Nullable(Int8) | ❌ | Soft delete flag (0: Active) | ❌ |
+
+---
+
+## 📈 Phân Tích Nhanh
+
+### Số lượng bản ghi
+- **Tổng:** 352 bản ghi
+
+### Kiểm tra NULL các trường quan trọng
+
+| Trường | Số NULL | Tỷ lệ | Đánh giá |
+|--------|---------|-------|----------|
+| id | 0 | 0.00% | ✅ Tốt |
+| code | 0 | 0.00% | ✅ Tốt |
+| name | 0 | 0.00% | ✅ Tốt |
+| percent | 0 | 0.00% | ✅ Tốt |
+| price | 346 | 98.30% | ⚠️ Hầu hết dùng percent |
+| expiredAt | 352 | 100.00% | ⚠️ Tất cả NULL - không có expiry |
+| description | 33 | 9.38% | ✅ 91% có mô tả |
+
+**Nhận xét:**
+- Các trường chính 100% đầy đủ
+- price 98.3% NULL - discount chủ yếu theo percent
+- expiredAt 100% NULL - discounts không có ngày hết hạn
+
+### Percent distribution (top values)
+
+| Percent | Count | Tỷ lệ |
+|---------|-------|-------|
+| 10 | 85 | 24.15% |
+| 20 | 62 | 17.61% |
+| 15 | 48 | 13.64% |
+| 5 | 45 | 12.78% |
+| 25 | 32 | 9.09% |
+
+**Nhận xét:**
+- Discount phổ biến: 10%, 20%, 15%
+- Range từ 0-50% (19 unique values)
+
+### isDeleted distribution
+
+| Value | Count | Tỷ lệ |
+|-------|-------|-------|
+| 0 | 304 | 86.36% |
+| 1 | 48 | 13.64% |
+
+**Nhận xét:**
+- 86.4% discounts đang active
+- 13.6% đã soft delete
+
+### Top organizationId
+
+| OrganizationId | Count | Tỷ lệ |
+|----------------|-------|-------|
+| 00000001-0000-0000-0000-000000000000 | 191 | 54.26% |
+| 206e6567-5056-452e-b791-b0da17a28441 | 92 | 26.14% |
+| 83e75dc5-517b-4851-b34d-bceb6bc0c21a | 63 | 17.90% |
+
+**Nhận xét:**
+- 3 organizations chiếm 98.3% discounts
+- Organization chính (0x01) chiếm 54%
+
+---
+
+## 🛠️ Hướng Dẫn Query Mẫu
+
+### 1. Lấy discounts active theo hotel
+
+```sql
+SELECT id, code, name, percent, price, description
+FROM vp_prod_aux_task_laundry.task_discount
+WHERE hotelId = {hotel_id}
+  AND isDeleted = 0
+ORDER BY percent DESC;
+```
+
+### 2. Đếm discounts theo percent
+
+```sql
+SELECT percent, count() as discount_count
+FROM vp_prod_aux_task_laundry.task_discount
+WHERE isDeleted = 0
+GROUP BY percent
+ORDER BY percent DESC;
+```
+
+### 3. Discounts không có expiry
+
+```sql
+SELECT id, code, name, percent
+FROM vp_prod_aux_task_laundry.task_discount
+WHERE expiredAt IS NULL
+  AND isDeleted = 0;
+```
+
+### 4. Discounts theo organization
+
+```sql
+SELECT organizationId, count() as disc_count, avg(percent) as avg_percent
+FROM vp_prod_aux_task_laundry.task_discount
+WHERE isDeleted = 0
+GROUP BY organizationId
+ORDER BY disc_count DESC;
+```
+
+### 5. Tìm discounts theo name pattern
+
+```sql
+SELECT id, code, name, percent
+FROM vp_prod_aux_task_laundry.task_discount
+WHERE name LIKE '%VIP%'
+  AND isDeleted = 0;
+```
+
+---
+
+## 📝 Lịch Sử Cập Nhật Tài Liệu
+
+| Ngày | Người cập nhật | Nội dung |
+|------|---------------|----------|
+| 2026-04-14 12:03:00 | DA2 | Rewrite theo db-doc v26 |
+
+---
+
+*Document generated by DA2 - Data Analysis Agent*  
+*Last updated: 2026-04-14*  
+*Data source: Bytehouse - vp_prod_aux_task_laundry.task_discount*

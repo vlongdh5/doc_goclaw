@@ -1,0 +1,108 @@
+# Table: cirrus_reservation_stat_2024
+
+## DDL
+
+```sql
+CREATE TABLE datamart_v2.cirrus_reservation_stat_2024 UUID 'e2400e50-4ef2-4e05-8704-d93c519c493a'
+(
+    `business_date` Nullable(Date32),
+    `resort` Nullable(String),
+    `stayed_id` Nullable(String),
+    `rate_code` Nullable(String),
+    `source_code` Nullable(String),
+    `market_code` Nullable(String),
+    `room_type` Nullable(String),
+    `company_id` Nullable(String),
+    `agent_id` Nullable(String),
+    `group_id` Nullable(String),
+    `source_prof_id` Nullable(String),
+    `resv_name_id` Nullable(String),
+    `booked_id` Nullable(String),
+    `allotment_header_id` Nullable(String),
+    `allotment_code` Nullable(String),
+    `resv_status` Nullable(String),
+    `room_resv_status` String,
+    `trunc_begin_date` Nullable(Date),
+    `trunc_end_date` Nullable(Date),
+    `insert_date` Nullable(DateTime64(3)),
+    `cancel_date` Nullable(DateTime64(3)),
+    `orig_end_date` Nullable(Date),
+    `reservation_date` Nullable(Date),
+    `quantity` UInt8,
+    `physical_quantity` UInt8,
+    `reservation_nights` UInt8,
+    `nights` UInt8,
+    `reservation_arrivals` UInt8,
+    `day_use_reservations` UInt8,
+    `cancelled_reservations` UInt8,
+    `no_show_reservations` UInt8,
+    `adults` Int32,
+    `children` Int32,
+    `room_adults` Int32,
+    `room_children` Int32,
+    `room` String,
+    `room_class` String,
+    `room_category` String,
+    `vip_status` String,
+    `channel` String,
+    `country` String,
+    `nationality` String,
+    `currency_code` Nullable(String),
+    `membership_id` String,
+    `booked_room_category` String,
+    `psuedo_room_yn` String,
+    `house_use_yn` String,
+    `complimentary_yn` String,
+    `due_out_yn` String,
+    `primary_yn` String,
+    `walkin_yn` String,
+    `rate_amount` Decimal(38, 4),
+    `room_revenue` Decimal(38, 2),
+    `food_revenue` Decimal(38, 2),
+    `package_room_revenue` Decimal(38, 2),
+    `package_food_revenue` Decimal(38, 2),
+    `total_room_tax` Decimal(38, 2),
+    `total_food_tax` Decimal(38, 2),
+    `package_total_revenue` Decimal(38, 2),
+    `total_revenue` Decimal(38, 2),
+    `total_tax` Decimal(38, 2),
+    `other_revenue` Decimal(38, 2),
+    `package_other_revenue` Decimal(38, 2),
+    `total_other_tax` Decimal(38, 2),
+    `non_revenue` Decimal(38, 2),
+    `package_non_revenue` Decimal(38, 2),
+    `total_non_revenue_tax` Decimal(38, 2),
+    `arr_rooms` UInt8,
+    `arr_persons` UInt16,
+    `dep_rooms` UInt8,
+    `dep_persons` UInt16,
+    `day_use_rooms` UInt8,
+    `day_use_persons` Int64,
+    `canceled_rooms` UInt8,
+    `cancelled_persons` Int64,
+    `no_show_rooms` UInt8,
+    `no_show_persons` Int64,
+    `single_occupancy` UInt8,
+    `multi_occupancies` UInt8,
+    `stay_rooms` UInt8,
+    `stay_adults` UInt8,
+    `stay_persons` UInt16,
+    `stay_children` UInt8,
+    `main_guest_profile_id` Nullable(String),
+    `main_guest_profile_no` Nullable(Int64),
+    `company_no` Nullable(Int64),
+    `agent_no` Nullable(Int64),
+    `property_id` Nullable(String),
+    `organization_id` Nullable(String)
+)
+ENGINE = CnchMergeTree
+ORDER BY tuple()
+SETTINGS cnch_vw_write = 'vw-3000550035-vinhms', storage_policy = 'cnch_default_hdfs', index_granularity = 8192
+```
+
+## Metadata
+
+- **Engine:** CnchMergeTree
+- **Columns:** 89
+- **Created:** 1970-01-01 00:00:00
+- **Extracted:** 2026-04-19 13:04:14

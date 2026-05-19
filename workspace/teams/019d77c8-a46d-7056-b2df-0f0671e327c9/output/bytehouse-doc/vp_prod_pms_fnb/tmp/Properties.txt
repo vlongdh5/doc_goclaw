@@ -1,0 +1,269 @@
+📊 Bắt đầu phân tích bảng: vp_prod_pms_fnb.Properties
+======================================================================
+
+✅ BƯỚC 1: Lấy cấu trúc bảng
+Tên trường                     Kiểu dữ liệu        
+--------------------------------------------------
+Id                             FixedString(16)     
+IsDelete                       Int8                
+CreatedDate                    DateTime64(6)       
+CreatedBy                      FixedString(16)     
+ModifiedDate                   Nullable(DateTime64(6))
+ModifiedBy                     Nullable(FixedString(16))
+Code                           Nullable(String)    
+Name                           Nullable(String)    
+OrganizationId                 FixedString(16)     
+TaxNumber                      Nullable(String)    
+PhoneNumber                    Nullable(String)    
+Address                        Nullable(String)    
+ReferenceId                    Nullable(String)    
+Status                         Nullable(Int32)     
+Utc                            Nullable(Int32)     
+Organization                   Nullable(String)    
+BusinessDate                   Nullable(DateTime64(6))
+IsNotPostCharge                Nullable(Int8)      
+LogoUrl                        Nullable(String)    
+EInvoiceAccount                Nullable(String)    
+EInvoicePassword               Nullable(String)    
+EInvoiceVoidDay                Int32               
+ReportTime                     Nullable(DateTime64(6))
+Locale                         Nullable(String)    
+CustomCurrencyDisplay          Nullable(String)    
+CustomDateTimeDisplay          Nullable(String)    
+RoundingType                   Nullable(String)    
+AllowedDecimal                 Int8                
+ThousandDelimiter              Nullable(String)    
+DecimalDelimiter               Nullable(String)    
+NegativeDisplayType            Nullable(String)    
+CurrencySymbol                 Nullable(String)    
+Timezone                       Nullable(String)    
+Email                          Nullable(String)    
+CustomAddress1                 Nullable(String)    
+CustomAddress2                 Nullable(String)    
+
+✅ BƯỚC 2: Lấy mẫu 10.000 bản ghi
+✅ Đã tải 163 dòng vào file tạm
+📊 Số cột: 36 (đã xử lý Time(3) columns)
+
+✅ BƯỚC 3: Phân tích dữ liệu mẫu
+
+📈 Thống kê tổng quan:
+  - Tổng số cột: 36
+  - Tổng số dòng mẫu: 163
+  - Tỷ lệ NULL trung bình: 30.96%
+
+🔍 Phân tích từng cột:
+  Id:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 163
+    └ Tỷ lệ NULL: 0.0%
+  IsDelete:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 163
+  CreatedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 84
+    └ Tỷ lệ NULL: 0.0%
+  CreatedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 5
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        b'\\xcfvW\\xdf\\x94(TJ\\x9b\\xd2D\\xa5\\xb0h=\\xcb': 67
+        b'`w\\xc3\\x1e\\xd1T\\xbcO\\x92\\xe3!\\x1eV\\\\\\xee\\x1e': 58
+        08d87577-0fcb-4a: 22
+        b'\\x18\\xfd\\x08p\\xabt\\xf3J\\xaa`\\xda\\xdbp\\xfcoG': 14
+        b'\\x8d\\xf0V\\nq\\xe6\\xd2E\\x8c\\xd7\\xf0rk\\xf9\\xb7\\x05': 2
+  ModifiedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 84
+    └ Tỷ lệ NULL: 0.0%
+  ModifiedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 5
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        b'\\xcfvW\\xdf\\x94(TJ\\x9b\\xd2D\\xa5\\xb0h=\\xcb': 67
+        b'`w\\xc3\\x1e\\xd1T\\xbcO\\x92\\xe3!\\x1eV\\\\\\xee\\x1e': 58
+        08d87577-0fcb-4a: 22
+        b'\\x18\\xfd\\x08p\\xabt\\xf3J\\xaa`\\xda\\xdbp\\xfcoG': 14
+        b'\\x8d\\xf0V\\nq\\xe6\\xd2E\\x8c\\xd7\\xf0rk\\xf9\\xb7\\x05': 2
+  Code:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 132
+    └ Tỷ lệ NULL: 0.0%
+  Name:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 160
+    └ Tỷ lệ NULL: 0.0%
+  OrganizationId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 5
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        : 67
+        b'\\xc5]\\xe7\\x83{QQH\\xb3M\\xbc\\xebk\\xc0\\xc2\\x1a': 58
+        b'\\x08r\\xe4bm\\xd4\\x89N\\xaf,\\x8f\\xe0\\xe81\\x13I': 22
+        b'gen VP.E\\xb7\\x91\\xb0\\xda\\x17\\xa2\\x84A': 14
+        b'\\x1d\\xa3T\\xe5\\xcb<\\xa8B\\x9b\\xee\\xdf\\x8d\\xf4\\xb9\\xf8\\x87': 2
+  TaxNumber:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 46
+    └ Tỷ lệ NULL: 38.7%
+  PhoneNumber:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 76
+    └ Tỷ lệ NULL: 25.2%
+  Address:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 93
+    └ Tỷ lệ NULL: 16.6%
+  ReferenceId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 163
+    └ Tỷ lệ NULL: 0.0%
+  Status:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        1: 163
+  Utc:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 105
+        7: 58
+  Organization:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 6
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        vinpearl: 67
+        HMSTest: 43
+        DemoOrg: 22
+        hmstest: 15
+        melia-vinpearl: 14
+  BusinessDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 7
+    └ Tỷ lệ NULL: 82.8%
+    └ Top giá trị phổ biến:
+        2026-04-12 00:00:00: 22
+        2026-01-23 00:00:00: 1
+        2022-07-14 00:00:00: 1
+        2023-03-15 00:00:00: 1
+        2021-11-03 00:00:00: 1
+  IsNotPostCharge:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 13.5%
+    └ Top giá trị phổ biến:
+        0.0: 111
+        1.0: 30
+  LogoUrl:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 86
+    └ Tỷ lệ NULL: 42.9%
+  EInvoiceAccount:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 99.4%
+  EInvoicePassword:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 99.4%
+  EInvoiceVoidDay:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 3
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 140
+        6: 22
+        10: 1
+  ReportTime:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 25
+    └ Tỷ lệ NULL: 84.0%
+  Locale:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  CustomCurrencyDisplay:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  CustomDateTimeDisplay:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  RoundingType:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 19.6%
+    └ Top giá trị phổ biến:
+        DEFAULT: 131
+  AllowedDecimal:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 160
+        2: 3
+  ThousandDelimiter:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 17.2%
+    └ Top giá trị phổ biến:
+        COMMA: 135
+  DecimalDelimiter:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 17.2%
+    └ Top giá trị phổ biến:
+        DOT: 135
+  NegativeDisplayType:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 20.2%
+    └ Top giá trị phổ biến:
+        MINUS: 129
+        PARENTHESES: 1
+  CurrencySymbol:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 13.5%
+    └ Top giá trị phổ biến:
+        VND: 139
+        USD: 2
+  Timezone:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 4
+    └ Tỷ lệ NULL: 14.1%
+    └ Top giá trị phổ biến:
+        {"value":"SE Asia Standard Time","text":"(UTC+07:00) Bangkok, Hanoi, Jakarta","timezone":"UTC+07:00","utc":"Asia/Bangkok"}: 103
+        {"value":"SE Asia Standard Time","text":"(UTC+07:00) Bangkok, Hanoi, Jakarta","timezone":"UTC+07:00","utc":"Asia/Saigon"}: 34
+        {"value":"Pacific Daylight Time","text":"(UTC-07:00) Pacific Daylight Time (US & Canada)","utc":"America/Los_Angeles"}: 2
+        {"value":"Dateline Standard Time","text":"(UTC-12:00) International Date Line West","timezone":"UTC-12:00","utc":"Etc/GMT+12"}: 1
+  Email:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 97
+    └ Tỷ lệ NULL: 13.5%
+  CustomAddress1:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 3
+    └ Tỷ lệ NULL: 98.2%
+  CustomAddress2:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 98.8%
+
+✅ BƯỚC 4: Lưu file mẫu dữ liệu
+✅ File mẫu 10.000 dòng được lưu tại: output/bytehouse-doc/vp_prod_pms_fnb/tmp/vp_prod_pms_fnb_Properties_sample.csv
+⚠️  File này sẽ được tự động xóa sau 24 giờ
+
+✅ HOÀN THÀNH PHÂN TÍCH BẢNG

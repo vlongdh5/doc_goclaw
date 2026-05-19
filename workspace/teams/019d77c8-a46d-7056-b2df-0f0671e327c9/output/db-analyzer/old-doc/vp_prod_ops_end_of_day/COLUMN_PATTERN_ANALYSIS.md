@@ -1,0 +1,161 @@
+# Column Pattern Analysis: vp_prod_ops_end_of_day
+
+## Pattern Summary
+
+| Pattern | Count | Tables Involved | Relationships Detected |
+|---------|-------|-----------------|----------------------|
+| `PropertyId` | 2 | 2 tables | 2 external relationships |
+| `OrganizationId` | 2 | 2 tables | 2 external relationships |
+| `userId` | 1 | 1 table | 1 external relationship |
+| `bizDate` | 2 | 2 tables | 1 implicit relationship |
+
+---
+
+## Detailed Pattern Analysis
+
+### Pattern: PropertyId (Property Reference - External)
+
+| Column | Table | Target Table | Target Column | Validation |
+|--------|-------|--------------|---------------|------------|
+| propertyId | NightAuditLog | Property | id | ⚠️ EXTERNAL (76 unique) |
+| PropertyId | BizDate | Property | id | ⚠️ EXTERNAL (225 unique) |
+
+**SQL Validation (NightAuditLog):**
+```sql
+SELECT 
+    count(DISTINCT nl.propertyId) as nl_prop_ids,
+    count(*) as total
+FROM vp_prod_ops_end_of_day.NightAuditLog nl
+WHERE nl.propertyId != ''
+```
+
+**Result:** 76 unique propertyIds in 117,790 records ⚠️
+
+**SQL Validation (BizDate):**
+```sql
+SELECT 
+    count(DISTINCT bd.PropertyId) as bd_prop_ids,
+    count(*) as total
+FROM vp_prod_ops_end_of_day.BizDate bd
+WHERE bd.PropertyId != ''
+```
+
+**Result:** 225 unique PropertyIds in 225 records ⚠️
+
+---
+
+### Pattern: OrganizationId (Organization Reference - External)
+
+| Column | Table | Target Table | Target Column | Validation |
+|--------|-------|--------------|---------------|------------|
+| organizationId | NightAuditLog | Organization | id | ⚠️ EXTERNAL (7 unique) |
+| OrganizationId | BizDate | Organization | id | ⚠️ EXTERNAL (10 unique) |
+
+**SQL Validation (NightAuditLog):**
+```sql
+SELECT 
+    count(DISTINCT nl.organizationId) as nl_org_ids,
+    count(*) as total
+FROM vp_prod_ops_end_of_day.NightAuditLog nl
+WHERE nl.organizationId != ''
+```
+
+**Result:** 7 unique organizationIds in 117,790 records ⚠️
+
+**SQL Validation (BizDate):**
+```sql
+SELECT 
+    count(DISTINCT bd.OrganizationId) as bd_org_ids,
+    count(*) as total
+FROM vp_prod_ops_end_of_day.BizDate bd
+WHERE bd.OrganizationId != ''
+```
+
+**Result:** 10 unique OrganizationIds in 197 records ⚠️
+
+---
+
+### Pattern: userId (User Reference - External)
+
+| Column | Table | Target Table | Target Column | Validation |
+|--------|-------|--------------|---------------|------------|
+| userId | NightAuditLog | User | id | ⚠️ EXTERNAL (1244 unique) |
+
+**SQL Validation:**
+```sql
+SELECT 
+    count(DISTINCT nl.userId) as nl_user_ids,
+    count(*) as total
+FROM vp_prod_ops_end_of_day.NightAuditLog nl
+WHERE nl.userId != ''
+```
+
+**Result:** 1244 unique userIds in 117,790 records ⚠️
+
+---
+
+### Pattern: bizDate (Business Date - Implicit Relationship)
+
+| Column | Table | Target Table | Target Column | Validation |
+|--------|-------|--------------|---------------|------------|
+| bizDate | NightAuditLog | BizDate | BizDate | ⚠️ NOT VALIDATED |
+
+**Note:** NightAuditLog.bizDate and BizDate.BizDate both store business dates, but no direct FK relationship exists. The relationship is implicit via propertyId + bizDate composite key.
+
+---
+
+## Critical Issue: Encoding Mismatch
+
+**Problem:** NightAuditLog.propertyId and BizDate.PropertyId use completely different encoding formats.
+
+**Evidence:**
+- NightAuditLog.propertyId: UUID format (e.g., `ea0d3a6b-c707-44e4-b`)
+- BizDate.PropertyId: Binary FixedString(16) format (hex: `72A4DBFF0FCA814C3E02`)
+
+**SQL Validation Attempt:**
+```sql
+SELECT 
+    count(DISTINCT nl.propertyId) as nl_prop_ids,
+    count(DISTINCT bd.PropertyId) as bd_prop_ids,
+    count(DISTINCT CASE WHEN bd.PropertyId IS NOT NULL THEN nl.propertyId END) as matched
+FROM vp_prod_ops_end_of_day.NightAuditLog nl
+LEFT JOIN vp_prod_ops_end_of_day.BizDate bd ON nl.propertyId = bd.PropertyId
+WHERE nl.propertyId != ''
+```
+
+**Result:** 0 / 76 = 0% match ❌
+
+**Conclusion:** NightAuditLog.propertyId references external Property table (UUID format), while BizDate.PropertyId uses internal binary format. No direct relationship exists between these tables.
+
+---
+
+## CSV Sample Analysis
+
+### Data Quality Metrics
+
+| Table | Total Records | Sample Rows | NULL Rate | Unique FK Values |
+|-------|---------------|-------------|-----------|------------------|
+| BizDate | 226 | 225 | ~10% | 225 (PropertyId) |
+| NightAuditLog | 117,790 | 10,002 | ~5% | 76 (propertyId) |
+
+---
+
+## Relationship Summary
+
+| Category | Count | Status |
+|----------|-------|--------|
+| **Internal FKs (Attempted)** | 1 | ❌ INVALID (0% match) |
+| **Encoding Mismatch** | 1 | ❌ CRITICAL ISSUE |
+| **External Property FKs** | 2 | ⚠️ NOT VALIDATED |
+| **External Organization FKs** | 2 | ⚠️ NOT VALIDATED |
+| **External User FKs** | 1 | ⚠️ NOT VALIDATED |
+
+**Total relationships detected: 5**
+**Validated: 0 (critical encoding mismatch)**
+**Issues: 1 critical encoding mismatch**
+
+---
+
+*Document generated by DA1 - Data Analysis Agent*
+*Database: vp_prod_ops_end_of_day*
+*Last updated: 2026-05-02*

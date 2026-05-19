@@ -1,0 +1,185 @@
+📊 Bắt đầu phân tích bảng: vp_prod_pms_fnb.Tables
+======================================================================
+
+✅ BƯỚC 1: Lấy cấu trúc bảng
+Tên trường                     Kiểu dữ liệu        
+--------------------------------------------------
+Id                             FixedString(16)     
+IsDelete                       Int8                
+CreatedDate                    DateTime64(6)       
+CreatedBy                      FixedString(16)     
+ModifiedDate                   Nullable(DateTime64(6))
+ModifiedBy                     Nullable(FixedString(16))
+AreaId                         Nullable(FixedString(16))
+TableTypeId                    Nullable(FixedString(16))
+Name                           Nullable(String)    
+Description                    Nullable(String)    
+Vip                            Int8                
+PositionX                      Int32               
+PositionY                      Int32               
+OutletId                       Nullable(FixedString(16))
+Status                         Int32               
+OpenTime                       Nullable(DateTime64(6))
+CloseTime                      Nullable(DateTime64(6))
+Capacity                       Nullable(Int32)     
+OrderSort                      Nullable(Int32)     
+Organization                   Nullable(String)    
+OrganizationId                 Nullable(FixedString(16))
+QRMenuStatus                   Int8                
+SessionId                      Nullable(FixedString(16))
+QrMenuVersion                  Nullable(Int32)     
+
+✅ BƯỚC 2: Lấy mẫu 10.000 bản ghi
+✅ Đã tải 10000 dòng vào file tạm
+📊 Số cột: 24 (đã xử lý Time(3) columns)
+
+✅ BƯỚC 3: Phân tích dữ liệu mẫu
+
+📈 Thống kê tổng quan:
+  - Tổng số cột: 24
+  - Tổng số dòng mẫu: 10000
+  - Tỷ lệ NULL trung bình: 18.68%
+
+🔍 Phân tích từng cột:
+  Id:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 10000
+    └ Tỷ lệ NULL: 0.0%
+  IsDelete:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 9239
+        1: 761
+  CreatedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 8867
+    └ Tỷ lệ NULL: 0.0%
+  CreatedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 84
+    └ Tỷ lệ NULL: 0.0%
+  ModifiedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 8535
+    └ Tỷ lệ NULL: 14.6%
+  ModifiedBy:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 936
+    └ Tỷ lệ NULL: 14.8%
+  AreaId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1573
+    └ Tỷ lệ NULL: 0.0%
+  TableTypeId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 6
+    └ Tỷ lệ NULL: 1.0%
+    └ Top giá trị phổ biến:
+        b'\\x7fM<\\xaa\\x0b\\xf5\\xea\\x11\\x93\\x93\\x06jT\\xd2\\xf5\\x9c': 8546
+        b'\\xf4Hc\\x1c\\xb2\\xc5\\x1eL\\xb3\\xd63\\xb9JD\\x8be': 1140
+        b'>P<\\xaa\\x0b\\xf5\\xea\\x11\\x93\\x93\\x06jT\\xd2\\xf5\\x9c': 168
+        b'DR<\\xaa\\x0b\\xf5\\xea\\x11\\x93\\x93\\x06jT\\xd2\\xf5\\x9c': 46
+        b'!\\xcdU\\n\\x0fSsK\\x97\\x84h\\xab\\x87\\x14\\xb4\\xa5': 2
+  Name:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 3042
+    └ Tỷ lệ NULL: 5.2%
+  Description:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1036
+    └ Tỷ lệ NULL: 89.6%
+  Vip:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        1: 7856
+        0: 2144
+  PositionX:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 52
+    └ Tỷ lệ NULL: 0.0%
+  PositionY:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 201
+    └ Tỷ lệ NULL: 0.0%
+  OutletId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 88
+    └ Tỷ lệ NULL: 73.0%
+  Status:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 3
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        1: 9219
+        3: 631
+        2: 150
+  OpenTime:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 4614
+    └ Tỷ lệ NULL: 53.8%
+  CloseTime:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  Capacity:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 11
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 7165
+        4: 2715
+        2: 43
+        5: 28
+        1: 28
+  OrderSort:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 190
+    └ Tỷ lệ NULL: 0.0%
+  Organization:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 6
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        vinpearl: 6690
+        melia-vinpearl: 1552
+        vec: 1081
+        hmstest: 509
+        DemoOrg: 110
+  OrganizationId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 5
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        : 6690
+        b'gen VP.E\\xb7\\x91\\xb0\\xda\\x17\\xa2\\x84A': 1552
+        b'\\x1d\\xa3T\\xe5\\xcb<\\xa8B\\x9b\\xee\\xdf\\x8d\\xf4\\xb9\\xf8\\x87': 1081
+        b'\\xc5]\\xe7\\x83{QQH\\xb3M\\xbc\\xebk\\xc0\\xc2\\x1a': 567
+        b'\\x08r\\xe4bm\\xd4\\x89N\\xaf,\\x8f\\xe0\\xe81\\x13I': 110
+  QRMenuStatus:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 8592
+        1: 1408
+  SessionId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 370
+    └ Tỷ lệ NULL: 96.3%
+  QrMenuVersion:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 2
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        1: 9877
+        2: 123
+
+✅ BƯỚC 4: Lưu file mẫu dữ liệu
+✅ File mẫu 10.000 dòng được lưu tại: output/bytehouse-doc/vp_prod_pms_fnb/tmp/vp_prod_pms_fnb_Tables_sample.csv
+⚠️  File này sẽ được tự động xóa sau 24 giờ
+
+✅ HOÀN THÀNH PHÂN TÍCH BẢNG

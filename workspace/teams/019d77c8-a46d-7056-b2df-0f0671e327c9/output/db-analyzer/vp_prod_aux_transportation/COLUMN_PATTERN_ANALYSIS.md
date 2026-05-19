@@ -1,0 +1,128 @@
+# Column Pattern Analysis: vp_prod_aux_transportation
+
+## Pattern Summary
+
+| Pattern | Count | Tables Involved | Relationships Detected |
+|---------|-------|-----------------|----------------------|
+| {Table}Id | 10 | 5 tables | 10 semantic relationships |
+| {Table}Code | 5 | 5 tables | 5 code-based relationships |
+| Self-Referential | 0 | 0 tables | 0 relationships |
+| Cross-Database | 4 | 2 tables | 4 cross-database relationships |
+
+---
+
+## Detailed Pattern Analysis
+
+### Pattern: {Table}Id (Semantic Relationships)
+
+| Column | Table | Target Table | Target Column | Pattern Notes |
+|--------|-------|--------------|---------------|---------------|
+| id | task | - | - | Primary Key (744,077 records) |
+| id | vehicle | - | - | Primary Key (1,120 records) |
+| id | vehicle_type | - | - | Primary Key (491 records) |
+| id | route | - | - | Primary Key (1,103 records) |
+| id | pickup_location | - | - | Primary Key (360 records) |
+| vehicleId | task | vehicle | id | FK: task → vehicle |
+| vehicleTypeId | task | vehicle_type | id | FK: task → vehicle_type |
+| routeId | task | route | id | FK: task → route |
+| pickupLocationId | task | pickup_location | id | FK: task → pickup_location |
+| typeId | vehicle | vehicle_type | id | FK: vehicle → vehicle_type |
+| reservationId | task | Reservation | ID | Cross-db FK to vp_prod_res_booking |
+| guestId | task | Profile | id | Cross-db FK to vp_prod_ops_pms_profile |
+| hotelId/propertyId | task/vehicle/route/pickup_location | pro_hotel | id | Cross-db FK to vp_prod_pms_property |
+| organizationId | task/vehicle/route/pickup_location | Organization | Id | Cross-db FK to vp_prod_ops_front_office |
+
+**Total: 10 {Table}Id relationships within database**
+
+### Pattern: {Table}Code (Code-Based Relationships)
+
+| Column | Table | Pattern Notes |
+|--------|-------|---------------|
+| code | task | Int32 |
+| codeChar | task | String (nullable) |
+| code | vehicle | Not present (licensePlate used) |
+| code | vehicle_type | Nullable String |
+| code | route | Nullable String |
+
+**Total: 5 code-based relationships**
+
+### Pattern: Cross-Database Relationships
+
+| Source Table | Source Column | Target Database | Target Table | Target Column |
+|--------------|---------------|-----------------|--------------|---------------|
+| task | guestId | vp_prod_ops_pms_profile | Profile | id |
+| task | reservationId | vp_prod_res_booking | Reservation | ID |
+| task | hotelId | vp_prod_pms_property | pro_hotel | id |
+| vehicle | propertyId | vp_prod_pms_property | pro_hotel | id |
+| route | propertyId | vp_prod_pms_property | pro_hotel | id |
+| pickup_location | propertyId | vp_prod_pms_property | pro_hotel | id |
+| task | organizationId | vp_prod_ops_front_office | Organization | Id |
+| vehicle | organizationId | vp_prod_ops_front_office | Organization | Id |
+| route | organizationId | vp_prod_ops_front_office | Organization | Id |
+| pickup_location | organizationId | vp_prod_ops_front_office | Organization | Id |
+
+**Total: 10 cross-database relationships**
+
+---
+
+## SQL Validation Results
+
+| Relationship | Validation Query | Orphans Found | Match Rate | Status |
+|--------------|------------------|---------------|------------|--------|
+| task.vehicleId → vehicle.id | Executed | 0 | 100.00% | VALID |
+| task.vehicleTypeId → vehicle_type.id | Executed | 42 | 99.99% | VALID |
+| task.routeId → route.id | Executed | 0 | 100.00% | VALID |
+| task.pickupLocationId → pickup_location.id | Executed | 0 | 100.00% | VALID |
+| vehicle.typeId → vehicle_type.id | Executed | 0 | 100.00% | VALID |
+
+**Overall Referential Integrity: EXCELLENT (99.99%+ match rate)**
+
+---
+
+## Data Quality Summary
+
+| Table | Records | Core Fields NULL Rate | Data Quality |
+|-------|---------|----------------------|--------------|
+| task | 744,077 | 0.00% | EXCELLENT |
+| vehicle | 1,120 | 0.00% | EXCELLENT |
+| vehicle_type | 491 | 0.00% | EXCELLENT |
+| route | 1,103 | 0.00% | EXCELLENT |
+| pickup_location | 360 | 0.00% | EXCELLENT |
+
+### Key Statistics
+
+**task (main table):**
+- State: NEW(87.32%), CANCEL(11.25%), DONE(0.80%), COMPLETE(0.45%), INPROGRESS(0.17%), ONHOLD(0.01%)
+- Priority: high(88.51%), medium(11.39%), low(0.06%)
+- TransportType: arrival(52.96%), departure(47.04%)
+- 16 fields 100% NULL (deprecated/unused)
+- PII Fields: guestId, guestName, guestPhoneNumber, guestNationality, assigneedId, assigneedName
+
+**vehicle:**
+- Status: 0 (100% - all inactive in sample)
+- isDeleted=0: 96.25%
+- brand/color/model NULL: >93%
+- manufactureDate/expiredDate NULL: 94%
+
+**vehicle_type:**
+- numberOfSeats: 4(19.96%), 7(16.70%), 16(9.17%), 29(6.92%), 45(5.70%)
+- code NULL: 55.60%
+- description NULL: 89.82%
+
+**route:**
+- Price=0: 99.37%
+- isRouteTrip=0: 98.19%
+- Status=1: 56.66%, Status=0: 43.34%
+- description NULL: 91.57%
+
+**pickup_location:**
+- Country: VN(97.50%), PH(2.22%), KH(0.28%)
+- State: Kiên Giang top (14.44%)
+- 99.4% at same coordinates (TP.HCM area)
+- description NULL: 78.61%
+
+---
+
+*Analysis generated by DA3 - Database Analyzer*
+*Date: 2026-05-03*
+*Database: vp_prod_aux_transportation*

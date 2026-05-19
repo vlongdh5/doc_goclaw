@@ -1,0 +1,94 @@
+📊 Bắt đầu phân tích bảng: vp_prod_pms_fnb.OrderNumbers
+======================================================================
+
+✅ BƯỚC 1: Lấy cấu trúc bảng
+Tên trường                     Kiểu dữ liệu        
+--------------------------------------------------
+Id                             Int64               
+IsDelete                       Int8                
+CreatedDate                    DateTime64(3)       
+ModifiedDate                   Nullable(DateTime64(3))
+PropertyId                     Nullable(FixedString(16))
+OutletId                       FixedString(16)     
+OutletCheckCode                Nullable(String)    
+OrderNumber                    UInt32              
+OrderId                        Nullable(FixedString(16))
+Organization                   Nullable(String)    
+OrganizationId                 Nullable(FixedString(16))
+
+✅ BƯỚC 2: Lấy mẫu 10.000 bản ghi
+✅ Đã tải 10000 dòng vào file tạm
+📊 Số cột: 11 (đã xử lý Time(3) columns)
+
+✅ BƯỚC 3: Phân tích dữ liệu mẫu
+
+📈 Thống kê tổng quan:
+  - Tổng số cột: 11
+  - Tổng số dòng mẫu: 10000
+  - Tỷ lệ NULL trung bình: 26.43%
+
+🔍 Phân tích từng cột:
+  Id:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 10000
+    └ Tỷ lệ NULL: 0.0%
+  IsDelete:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        0: 10000
+  CreatedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 9938
+    └ Tỷ lệ NULL: 0.0%
+  ModifiedDate:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 9463
+    └ Tỷ lệ NULL: 0.0%
+  PropertyId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 12
+    └ Tỷ lệ NULL: 0.0%
+    └ Top giá trị phổ biến:
+        b'\\x0bc\\xd5\\xaf\\xf6\\x0f\\x10\\t/E\\xd5\\x15\\x8d\\x98\\x9b\\x17': 2504
+        b'\\xad\\xc1`]\\xe7>\\x88si\\x07\\n?_\\xcc\\t;': 2451
+        b'cy\\x10JO\\x01v\\x1b\\x8b\\xa5+\\x12$\\x97\\x0cO': 1909
+        b'\\x8f\\x85\\x15 \\xafs\\x1e\\xa5Pl\\x8a\\x1a?B\\x85\\xdd': 1228
+        b'N\\xea\\xa9\\x8c,\\xa7G\\x9fOufZ$\\x19p%': 537
+  OutletId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 65
+    └ Tỷ lệ NULL: 0.0%
+  OutletCheckCode:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 13
+    └ Tỷ lệ NULL: 0.3%
+    └ Top giá trị phổ biến:
+        30.0: 2195
+        20.0: 1884
+        32.0: 1773
+        45.0: 1450
+        31.0: 752
+  OrderNumber:
+    ├ Kiểu dữ liệu: int64
+    ├ Giá trị duy nhất: 1118
+    └ Tỷ lệ NULL: 0.0%
+  OrderId:
+    ├ Kiểu dữ liệu: float64
+    ├ Giá trị duy nhất: 0
+    └ Tỷ lệ NULL: 100.0%
+  Organization:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 95.2%
+  OrganizationId:
+    ├ Kiểu dữ liệu: object
+    ├ Giá trị duy nhất: 1
+    └ Tỷ lệ NULL: 95.2%
+
+✅ BƯỚC 4: Lưu file mẫu dữ liệu
+✅ File mẫu 10.000 dòng được lưu tại: output/bytehouse-doc/vp_prod_pms_fnb/tmp/vp_prod_pms_fnb_OrderNumbers_sample.csv
+⚠️  File này sẽ được tự động xóa sau 24 giờ
+
+✅ HOÀN THÀNH PHÂN TÍCH BẢNG

@@ -1,0 +1,177 @@
+# Tài Liệu Kỹ Thuật: vp_prod_ops_front_office.AlertConfig
+
+## 📋 Tổng Quan
+
+| Thuộc tính | Giá trị |
+|------------|---------|
+| **Database** | `vp_prod_ops_front_office` |
+| **Table** | `AlertConfig` |
+| **Mục đích** | Cấu hình các cảnh báo tự động trong hệ thống Front Office |
+| **Phân loại** | Bảng cấu hình (Configuration) |
+| **Cập nhật** | Manual (Admin/User cấu hình) |
+| **Số bản ghi** | 406 |
+| **Số cột** | 12 |
+| **Tỷ lệ NULL** | 19.85% |
+
+---
+
+## 🎯 Mục Đích Bảng
+
+Bảng `AlertConfig` lưu trữ cấu hình cho hệ thống cảnh báo tự động trong PMS, bao gồm các loại cảnh báo về khách VIP, thanh toán, housekeeping, và các sự kiện vận hành quan trọng.
+
+---
+
+## 📊 Cấu Trúc Bảng Thực Tế
+
+| STT | Trường | Kiểu Dữ Liệu | Nullable | Mô Tả |
+|-----|--------|-------------|----------|-------|
+| 1 | `Id` | FixedString(16) | ❌ | ID duy nhất của cấu hình cảnh báo (PK) |
+| 2 | `Code` | String | ❌ | Mã cảnh báo (49 giá trị duy nhất) |
+| 3 | `Description` | String | ❌ | Mô tả chi tiết cảnh báo (102 giá trị duy nhất) |
+| 4 | `IsSystemDefault` | Nullable(Int8) | ✅ | Cờ hệ thống mặc định (0: custom, 1: system) |
+| 5 | `CreatedAt` | DateTime64(3) | ❌ | Thời gian tạo bản ghi |
+| 6 | `CreatedBy` | FixedString(16) | ❌ | ID user tạo (22 user) |
+| 7 | `ModifiedAt` | Nullable(DateTime64(3)) | ✅ | Thời gian sửa cuối (23.2% NULL) |
+| 8 | `ModifiedBy` | Nullable(FixedString(16)) | ✅ | ID user sửa cuối (99% NULL) |
+| 9 | `PropertyId` | Nullable(FixedString(16)) | ✅ | ID khách sạn (28 property, 20.2% NULL) |
+| 10 | `OrganizationId` | Nullable(FixedString(16)) | ✅ | ID tổ chức (95.6% NULL) |
+| 11 | `Seq` | Int32 | ❌ | Thứ tự hiển thị (19 giá trị duy nhất) |
+| 12 | `IsDeleted` | Int8 | ❌ | Cờ xóa logic (0: active, 1: deleted) |
+
+---
+
+## 📈 Phân Tích Dữ Liệu Thực Tế
+
+### Thống kê tổng quan
+- **Tổng số bản ghi**: 406
+- **Bản ghi active** (IsDeleted=0): 360 (88.7%)
+- **Bản ghi đã xóa** (IsDeleted=1): 46 (11.3%)
+- **System default**: 1 bản ghi (0.2%)
+- **Custom configs**: 405 bản ghi (99.8%)
+
+### Chất lượng dữ liệu
+| Trường | % NULL | Đánh giá |
+|--------|--------|----------|
+| Id, Code, Description | 0% | ✅ Tốt |
+| CreatedAt, CreatedBy | 0% | ✅ Tốt |
+| Seq, IsDeleted | 0% | ✅ Tốt |
+| ModifiedAt | 23.2% | ⚠️ Trung bình |
+| PropertyId | 20.2% | ⚠️ Trung bình |
+| ModifiedBy | 99% | ❌ Hầu như không có |
+| OrganizationId | 95.6% | ❌ Hầu như không có |
+
+### Phân bố Seq (thứ tự hiển thị)
+- 19 giá trị duy nhất cho thấy có ~19 nhóm cảnh báo được sắp xếp theo thứ tự
+
+---
+
+## 🔐 Phân Loại Dữ Liệu Nhạy Cảm
+
+| Mức độ | Trường | Lý do | Yêu cầu xử lý |
+|--------|--------|-------|---------------|
+| **PII** | `CreatedBy`, `ModifiedBy` | ID người dùng | Internal use only |
+| **Business** | `Code`, `Description` | Logic nghiệp vụ | Internal use only |
+| **Business** | `PropertyId` | Định danh property | Access control |
+
+---
+
+## 💡 Giá Trị Điển Hình
+
+### IsSystemDefault
+| Giá trị | Số lượng | Tỷ lệ | Ý nghĩa |
+|---------|----------|-------|---------|
+| 0 | 405 | 99.8% | Custom config |
+| 1 | 1 | 0.2% | System default |
+
+### IsDeleted
+| Giá trị | Số lượng | Tỷ lệ | Ý nghĩa |
+|---------|----------|-------|---------|
+| 0 | 360 | 88.7% | Active |
+| 1 | 46 | 11.3% | Deleted |
+
+---
+
+## 🔗 Quan Hệ Với Các Bảng Khác
+
+```
+AlertConfig (1) ──< AlertLog (N)
+   │
+   └── Id (PK)
+
+User (1) ──< AlertConfig (N) [CreatedBy/ModifiedBy]
+   │
+   └── FixedString(16) = User.Id
+
+Property (1) ──< AlertConfig (N) [PropertyId]
+   │
+   └── FixedString(16) = Property.Id
+```
+
+---
+
+## 🛠️ Query Mẫu
+
+### 1. Danh sách cảnh báo đang active
+
+```sql
+SELECT 
+    Id,
+    Code,
+    Description,
+    Seq,
+    IsSystemDefault
+FROM vp_prod_ops_front_office.AlertConfig
+WHERE IsDeleted = 0
+ORDER BY Seq;
+```
+
+### 2. Đếm theo Property
+
+```sql
+SELECT 
+    PropertyId,
+    count() as config_count,
+    sumIf(1, IsDeleted = 0) as active_count
+FROM vp_prod_ops_front_office.AlertConfig
+WHERE PropertyId IS NOT NULL
+GROUP BY PropertyId
+ORDER BY config_count DESC;
+```
+
+### 3. Cảnh báo system default
+
+```sql
+SELECT *
+FROM vp_prod_ops_front_office.AlertConfig
+WHERE IsSystemDefault = 1 AND IsDeleted = 0;
+```
+
+### 4. Thống kê theo người tạo
+
+```sql
+SELECT 
+    CreatedBy,
+    count() as configs_created,
+    sumIf(1, IsDeleted = 0) as active_configs
+FROM vp_prod_ops_front_office.AlertConfig
+GROUP BY CreatedBy
+ORDER BY configs_created DESC
+LIMIT 10;
+```
+
+---
+
+## ⚠️ Lưu Ý Quan Trọng
+
+1. **Multi-tenancy**: Bảng hỗ trợ cả PropertyId và OrganizationId cho multi-tenant
+2. **Soft Delete**: Sử dụng IsDeleted flag thay vì xóa vật lý
+3. **Audit Trail**: Có CreatedAt/CreatedBy và ModifiedAt/ModifiedBy
+4. **Data Quality**: ModifiedBy và OrganizationId có tỷ lệ NULL rất cao (>95%)
+5. **Performance**: Index trường `PropertyId`, `IsDeleted`, `Seq` cho query nhanh
+6. **Access Control**: Chỉ admin property mới được sửa config của property mình
+
+---
+
+*Document generated by DA1 - Data Analysis Agent*
+*Last updated: 2026-04-11*
+*Source: Bytehouse production data (406 records analyzed)*
